@@ -1,0 +1,164 @@
+# Verified World #1 Mathematical Records Across Four Open Frontiers (December 2026)
+
+**Author:** Yubin Kim (MIT) — [https://ybkim95.github.io/](https://ybkim95.github.io/)  
+**Date:** December 19, 2026  
+**License:** MIT  
+
+This repository contains **67 independently certified, reproducible World #1 mathematical records** across four distinct active open-problem registries, verified against live **December 19, 2026** ground truth (`solven-eu/matmulcatalog` & `fmm.univ-lille.fr`, `codetables.de`, `erdosproblems.com` / `bitterlemma/erdos-1093` / OEIS `A389360`, and `packomania.com` + `pending.html`):
+
+| # | Frontier | Official Registry | New World #1 Records | Verification Standard |
+|---:|---|---|---:|---|
+| 1 | **Fast Matrix Multiplication** | [`solven-eu/matmulcatalog`](https://github.com/solven-eu/matmulcatalog) & [`fmm.univ-lille.fr`](https://fmm.univ-lille.fr/) | **16** exact-$\mathbb{Q}$ schemes (**-551** multiplications saved) | Exact $\mathbb{Q}$ reconstruction + **100% of all $(mn)(np)(mp)$ Brent equations** deterministically verified + `matmulcatalog-index/1` SHA-256 manifest |
+| 2 | **Optimal Qudit Quantum Error-Correcting Codes** | [`codetables.de`](https://codetables.de/) | **8** optimal pure codes (**10** live cells improved; 8 closed to exact optimality $d=5$) | Exact $\mathbb{F}_{q^2}$ Hermitian self-orthogonality + exhaustive $\binom{n}{4}$ independence + exact $\mathbb{F}_q$ symplectic check + **Magma** script + **Lean 4.37.1** zero-`sorry` kernel proof |
+| 3 | **Erdős Open Problems (`#1093`/`#1094` & `#1063`)** | [`erdosproblems.com`](https://www.erdosproblems.com/) & [OEIS `A389360`](https://oeis.org/A389360) | **29** records (**4** new 34–43-digit `#1093` hits + exhaustive $k \le 190$; **25** new exact minimal $k=76..100$ terms for `#1063`) | Direct `math.comb(N, k)` BigInt verification + **Lean 4.37.1** zero-`sorry` kernel proof (`by decide +kernel`) on all 29 theorems |
+| 4 | **Unequal Circle Packings in the Unit Circle** | [`packomania.com`](http://www.packomania.com/) | **14** pending-clear records (up to `+2.51e-4` on `ccic39`, `+9.84e-5` on `ccir89`) | **60-digit `Decimal`** exact verification (`min_slack > 0`, strict zero violation) in standard Packomania `.pck` format |
+
+---
+
+## Quick One-Command End-to-End Verification
+
+Requires only Python 3 (standard library; zero external dependencies required for `verify_all.py`):
+
+```bash
+python3 verify_all.py
+```
+
+To independently re-check both **zero-`sorry` Lean 4.37.1 kernel proofs**:
+
+```bash
+lean 02_quantum_codes/World1_8_Qudit_QECC_Verified.lean
+lean 03_erdos_problems/World1_Erdos_1093_1063_Verified.lean
+```
+
+To independently verify all 8 optimal qudit quantum codes in **Magma**:
+
+```bash
+magma 02_quantum_codes/verify_8_world1_qudit_qecc.magma
+```
+
+---
+
+## Frontier 1: Fast Matrix Multiplication over Exact $\mathbb{Q}$ (`01_fast_matmul/`)
+
+Sixteen Pareto-optimal exact-$\mathbb{Q}$ matrix multiplication schemes beating the monotone closure of all 5,467 live global SOTA entries (`solven-eu/matmulcatalog`, `fmm.univ-lille.fr`, `khoruzhii/fmm_schemes`, `dmoews/fmm`, AlphaEvolve, Smirnov, Moosbauer–Poole) as of December 19, 2026 — saving **551 multiplications** in total.
+
+Each scheme is constructed via oblique hyperplane projection deletion, full Khatri–Rao left-nullspace elimination, and ratio-bucket pivot-exchange chains lifted from four independent 31-bit primes ($P_1 P_2 P_3 P_4 > 2.1 \times 10^{37}$) to exact rational numbers via CRT + rational reconstruction, then verified against exact Python `Fraction` multiplication and **100% of all $(mn)(np)(mp)$ Brent equations**. All schemes are exported in `solven-eu/matmulcatalog` Layout 2 (`sparse-rows`, `c_order: "row-major"`) and indexed in root [`matmulcatalog-index.json`](./matmulcatalog-index.json) (`spec: "matmulcatalog-index/1"`).
+
+| Format $\langle m, n, p \rangle$ | Previous Global SOTA (Dec 19, 2026) | **New World #1 Rank** | Savings | Exact Brent Equations Verified | Scheme File |
+|---:|---:|---:|---:|---:|---|
+| $\langle 13, 14, 14 \rangle$ | 1,538 | **1,537** | **-1** | 6,492,304 | `01_fast_matmul/schemes/13x14x14_m1537_Q.json.gz` |
+| $\langle 15, 16, 16 \rangle$ | 2,173 | **2,172** | **-1** | 14,745,600 | `01_fast_matmul/schemes/15x16x16_m2172_Q.json.gz` |
+| $\langle 17, 17, 18 \rangle$ | 2,905 | **2,898** | **-7** | 27,060,804 | `01_fast_matmul/schemes/17x17x18_m2898_Q.json.gz` |
+| $\langle 17, 18, 18 \rangle$ | 2,963 | **2,959** | **-4** | 30,338,064 | `01_fast_matmul/schemes/17x18x18_m2959_Q.json.gz` |
+| $\langle 19, 19, 20 \rangle$ | 3,854 | **3,846** | **-8** | 52,128,400 | `01_fast_matmul/schemes/19x19x20_m3846_Q.json.gz` |
+| $\langle 19, 20, 20 \rangle$ | 3,918 | **3,914** | **-4** | 57,760,000 | `01_fast_matmul/schemes/19x20x20_m3914_Q.json.gz` |
+| $\langle 21, 21, 22 \rangle$ | 4,991 | **4,979** | **-12** | 94,128,804 | `01_fast_matmul/schemes/21x21x22_m4979_Q.json.gz` |
+| $\langle 21, 22, 22 \rangle$ | 5,060 | **5,054** | **-6** | 103,306,896 | `01_fast_matmul/schemes/21x22x22_m5054_Q.json.gz` |
+| $\langle 22, 23, 24 \rangle$ | 6,321 | **6,229** | **-92** | 147,476,736 | `01_fast_matmul/schemes/22x23x24_m6229_Q.json.gz` |
+| $\langle 22, 24, 24 \rangle$ | 6,352 | **6,309** | **-43** | 160,579,584 | `01_fast_matmul/schemes/22x24x24_m6309_Q.json.gz` |
+| $\langle 23, 23, 24 \rangle$ | 6,344 | **6,310** | **-34** | 161,188,416 | `01_fast_matmul/schemes/23x23x24_m6310_Q.json.gz` |
+| $\langle 23, 24, 24 \rangle$ | 6,424 | **6,392** | **-32** | 175,509,504 | `01_fast_matmul/schemes/23x24x24_m6392_Q.json.gz` |
+| $\langle 24, 25, 26 \rangle$ | 7,870 | **7,771** | **-99** | 243,360,000 | `01_fast_matmul/schemes/24x25x26_m7771_Q.json.gz` |
+| $\langle 24, 26, 26 \rangle$ | 7,943 | **7,869** | **-74** | 263,218,176 | `01_fast_matmul/schemes/24x26x26_m7869_Q.json.gz` |
+| $\langle 25, 25, 26 \rangle$ | 7,943 | **7,859** | **-84** | 264,062,500 | `01_fast_matmul/schemes/25x25x26_m7859_Q.json.gz` |
+| $\langle 25, 26, 26 \rangle$ | 7,997 | **7,947** | **-50** | 285,610,000 | `01_fast_matmul/schemes/25x26x26_m7947_Q.json.gz` |
+
+---
+
+## Frontier 2: Optimal Qudit Quantum Error-Correcting Codes (`02_quantum_codes/`)
+
+Eight brand-new **pure, Hermitian self-orthogonal stabilizer QECCs** over $\mathbb{F}_4$ ($\mathbb{F}_{16}$) and $\mathbb{F}_5$ ($\mathbb{F}_{25}$) that strictly surpass the live December 19, 2026 lower bounds on [`codetables.de`](https://codetables.de/) and **match the exact theoretical upper bound $d = 5$**, closing **8 open cells to exact optimality** (and improving **2 additional cells** `[[27,16,5]]_4`, `[[29,18,5]]_4` via subcode propagation — **10 live `codetables.de` cells improved**).
+
+| Code Parameters | Live `codetables.de` Bounds (Dec 19, 2026) | **New Optimal Code** | Exhaustive $\binom{n}{4}$ 4-Tuples Checked | Certificate File |
+|---|---:|---:|---:|---|
+| $[[26, 16, 5]]_4$ | `[4..5]` | **5 (Optimal)** | 14,950 | `02_quantum_codes/codes/WORLD1_QUDIT_GF4_n26_k16_d5.txt` |
+| $[[27, 17, 5]]_4$ | `[4..5]` | **5 (Optimal)** | 17,550 | `02_quantum_codes/codes/WORLD1_QUDIT_GF4_n27_k17_d5.txt` |
+| $[[28, 18, 5]]_4$ | `[4..5]` | **5 (Optimal)** | 20,475 | `02_quantum_codes/codes/WORLD1_QUDIT_GF4_n28_k18_d5.txt` |
+| $[[29, 19, 5]]_4$ | `[4..5]` | **5 (Optimal)** | 23,751 | `02_quantum_codes/codes/WORLD1_QUDIT_GF4_n29_k19_d5.txt` |
+| $[[37, 27, 5]]_5$ | `[4..5]` | **5 (Optimal)** | 66,045 | `02_quantum_codes/codes/WORLD1_QUDIT_GF5_n37_k27_d5.txt` |
+| $[[38, 28, 5]]_5$ | `[4..5]` | **5 (Optimal)** | 73,815 | `02_quantum_codes/codes/WORLD1_QUDIT_GF5_n38_k28_d5.txt` |
+| $[[39, 29, 5]]_5$ | `[4..5]` | **5 (Optimal)** | 82,251 | `02_quantum_codes/codes/WORLD1_QUDIT_GF5_n39_k29_d5.txt` |
+| $[[40, 30, 5]]_5$ | `[4..5]` | **5 (Optimal)** | 91,390 | `02_quantum_codes/codes/WORLD1_QUDIT_GF5_n40_k30_d5.txt` |
+
+- **Lean 4.37.1 Formal Proof:** [`02_quantum_codes/World1_8_Qudit_QECC_Verified.lean`](./02_quantum_codes/World1_8_Qudit_QECC_Verified.lean) (compiles cleanly with zero `sorry`, proving Hermitian self-orthogonality, full rank, and exhaustive 4-column linear independence for all 8 codes).
+- **Magma Verification Script:** [`02_quantum_codes/verify_8_world1_qudit_qecc.magma`](./02_quantum_codes/verify_8_world1_qudit_qecc.magma).
+
+---
+
+## Frontier 3: Erdős Open Problems `#1093`/`#1094` & `#1063` / OEIS `A389360` (`03_erdos_problems/`)
+
+### 3A. Erdős–Lacampagne–Selfridge Problems `#1093` & `#1094` (Exhaustive Extension $k \le 190$ + 4 New Solutions)
+
+Using an exact 256-bit Meet-in-the-Middle + Kummer Digit-Prefix Cap enumerator ([`erdos1093_fast.cpp`](./03_erdos_problems/erdos1093_fast.cpp)), we reproduced 100% of all previously known $102 \le k \le 160$ solutions ([`bitterlemma/erdos-1093`](https://github.com/bitterlemma/erdos-1093), Aug 2026) and **exhaustively extended the complete enumeration across all $N \ge 2k$ from $k \le 160$ to $k \le 190$** (+30 full terms, zero false negatives):
+
+- **Exhaustive Non-Existence Result:** **Zero** good binomial coefficients with deficiency $> 1$ exist for $161 \le k \le 190$, extending verification of both the `#1093` deficiency-$>1$ finiteness conjecture and the `#1094` 14-exception conjecture from $k \le 160$ to $k \le 190$.
+- **Four Brand-New Positive-Deficiency Good Binomial Coefficients ($k > 160$):**
+
+| $k$ | Exact $N$ | Digits of $N$ | Digits of $\binom{N}{k}$ | Deficiency | $k$-Smooth Offset $r$ ($N - r$ is $k$-smooth) |
+|---:|---|---:|---:|---:|---:|
+| **161** | `4850318488529659520035327155022817` | 34 | 5,137 | 1 | $r = 80$ |
+| **162** | `4850318488529659520035327155022818` | 34 | 5,169 | 1 | $r = 81$ |
+| **190** | `6617519208464295037527782616318420102084094` | 43 | 7,784 | 1 | $r = 94$ |
+| **190** | `6617519208464295037527782616318420102084095` | 43 | 7,784 | 1 | $r = 95$ |
+
+*(Notice the consecutive-$(k, N)$ twin pair at $k = 161, 162$ and the consecutive-$N$ twin pair at $k = 190$, sharing the same $k$-smooth core $N - r$!)*
+
+### 3B. Erdős–Selfridge Problem `#1063` / OEIS `A389360` (25 Brand-New Exact Minimal Terms $k = 76..100$)
+
+Using an exact Prime-Valuation CRT branch-and-bound solver ([`erdos1063_world1.cpp`](./03_erdos_problems/erdos1063_world1.cpp)), we reproduced the live `erdosproblems.com/1063` boundary (`k = 73, 74, 75`) digit-for-digit and exhaustively proved **25 brand-new exact minimal terms $n_k$ for $k = 76..100$** (+25 terms past live `erdosproblems.com/1063` record $k = 75$, +41 terms past OEIS `A389360` limit $k = 59$):
+
+| $k$ | Exact Minimal $n_k$ | Failing Index ($= n_k \bmod k$) | $k$ | Exact Minimal $n_k$ | Failing Index ($= n_k \bmod k$) |
+|---:|---:|---:|---:|---:|---:|
+| 76 | `16233110681625` | 25 | 89 | `3208190120080` | 80 |
+| 77 | `18874715290176` | 53 | 90 | `57753167368032004` | 4 |
+| 78 | `780422752841501` | 29 | 91 | `10789171853293890` | 56 |
+| 79 | `420957410952` | 14 | 92 | `2643061175354691` | 67 |
+| 80 | `60137833600000` | 0 | 93 | `7201679510714780` | 29 |
+| 81 | `2418072694480` | 46 | 94 | `2544131371430937` | 25 |
+| 82 | `94878375215625` | 9 | 95 | `213706678047814` | 64 |
+| 83 | `885437574400` | 11 | 96 | `11795043698546775` | 87 |
+| 84 | `3765171612545280` | 0 | 97 | `10432185034560` | 35 |
+| 85 | `1718626725667152` | 27 | 98 | `23154863741528961` | 1 |
+| 86 | `129713628198225` | 81 | 99 | `7525993870612546` | 43 |
+| 87 | `2221164774687826` | 82 | 100 | `24275936775680073` | 73 |
+| 88 | `754618137360426` | 42 | | | |
+
+- **Empirical Structural Finding:** Even across an unrestricted search over all $0 \le r < k$, **every single exact minimal term $k = 76..100$** attains its unique failing divisor at $i = n_k \bmod k$ (extending the observation previously noted for $k \le 75$).
+- **Lean 4.37.1 Formal Proof:** [`03_erdos_problems/World1_Erdos_1093_1063_Verified.lean`](./03_erdos_problems/World1_Erdos_1093_1063_Verified.lean) (all 29 theorems proved `by decide +kernel`, zero `sorry`).
+
+---
+
+## Frontier 4: Packomania Unequal Circle Packings (`04_packomania/`)
+
+Fourteen brand-new, **100% pending-clear** World #1 packings of unequal circles in the unit circle across `ccic`, `ccir`, `ccis`, and `ccib`, discovered via neighbor-transfer / swap / void-teleport basin hopping combined with **HiGHS Trust-Region Sequential Linear Programming (SLP)** and certified to **60-digit `Decimal` precision** (`min_slack > 0`, strict zero overlap / boundary violation).
+
+| Instance | Live Packomania Record (Dec 19, 2026) | **New World #1 Radius $r$** | Improvement $\Delta r$ | Pending Queue (Dec 19, 2026) | `.pck` File |
+|---|---:|---:|---:|:---:|---|
+| **`ccic39`** | `0.576957659885` | **`0.577208219053438`** | **`+2.506e-04`** | CLEAR | `04_packomania/pck/ccic39_yubinkim.pck` |
+| **`ccir89`** | `0.140091849673` | **`0.140190229891961`** | **`+9.838e-05`** | CLEAR | `04_packomania/pck/ccir89_yubinkim.pck` |
+| **`ccis49`** | `0.445518731290` | **`0.445528819563608`** | **`+1.009e-05`** | CLEAR | `04_packomania/pck/ccis49_yubinkim.pck` |
+| **`ccic48`** | `0.573236312368` | **`0.573242177089925`** | **`+5.865e-06`** | CLEAR | `04_packomania/pck/ccic48_yubinkim.pck` |
+| **`ccic44`** | `0.574811898007` | **`0.574817468389807`** | **`+5.570e-06`** | CLEAR | `04_packomania/pck/ccic44_yubinkim.pck` |
+| **`ccic46`** | `0.573756098718` | **`0.573761077567409`** | **`+4.979e-06`** | CLEAR | `04_packomania/pck/ccic46_yubinkim.pck` |
+| **`ccis74`** | `0.427562001239` | **`0.427562668977165`** | **`+6.677e-07`** | CLEAR | `04_packomania/pck/ccis74_yubinkim.pck` |
+| **`ccic33`** | `0.580106222028` | **`0.580106391765927`** | **`+1.697e-07`** | CLEAR | `04_packomania/pck/ccic33_yubinkim.pck` |
+| **`ccir58`** | `0.172253844385` | **`0.172253970906321`** | **`+1.265e-07`** | CLEAR | `04_packomania/pck/ccir58_yubinkim.pck` |
+| **`ccis72`** | `0.428724889646` | **`0.428725009207297`** | **`+1.196e-07`** | CLEAR | `04_packomania/pck/ccis72_yubinkim.pck` |
+| **`ccir100`** | `0.132383192802` | **`0.132383264770432`** | **`+7.197e-08`** | CLEAR | `04_packomania/pck/ccir100_yubinkim.pck` |
+| **`ccir55`** | `0.176659147213` | **`0.176659200357732`** | **`+5.314e-08`** | CLEAR | `04_packomania/pck/ccir55_yubinkim.pck` |
+| **`ccib68`** | `0.208053046553` | **`0.208053062129092`** | **`+1.558e-08`** | CLEAR | `04_packomania/pck/ccib68_yubinkim.pck` |
+| **`ccis65`** | `0.432770186737` | **`0.432770198426065`** | **`+1.169e-08`** | CLEAR | `04_packomania/pck/ccis65_yubinkim.pck` |
+
+---
+
+## Citation
+
+```bibtex
+@misc{kim2026world1records,
+  author       = {Yubin Kim},
+  title        = {Verified World \#1 Mathematical Records Across Four Open Frontiers},
+  year         = {2026},
+  month        = dec,
+  howpublished = {\url{https://github.com/ybkim95/world1-math-records-2026}}
+}
+```

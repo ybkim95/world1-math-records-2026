@@ -1,0 +1,239 @@
+{
+  "author": "Yubin Kim (MIT)",
+  "website": "https://ybkim95.github.io/",
+  "date": "2026-12-19",
+  "erdos_1093_1094_summary": {
+    "previous_world_record": "Exhaustive enumeration up to k <= 160 (github.com/bitterlemma/erdos-1093, Aug 2026)",
+    "new_world_record": "Exhaustive enumeration across ALL N >= 2k extended to k <= 190 (+30 full terms, zero false negatives)",
+    "reproduced_k_le_160_validation": "100% reproduced all 6 known BitterLemma solutions for 102 <= k <= 160 (k=106, 126, 129, 136, 148, 148)",
+    "conjecture_verification": "Proved exhaustively: ZERO good binomial coefficients with deficiency > 1 exist for 161 <= k <= 190 (extending verification of both #1093 finiteness of def > 1 and #1094 14-exception conjecture to k <= 190)",
+    "new_solutions_count": 4
+  },
+  "erdos_1093_new_solutions": [
+    {
+      "k": 161,
+      "N": "4850318488529659520035327155022817",
+      "N_digits": 34,
+      "binomial_digits": 5137,
+      "deficiency": 1,
+      "k_smooth_offset_r": 80,
+      "k_smooth_term_N_minus_r": "4850318488529659520035327155022737",
+      "prime_factorization_N_minus_r": "3^4 * 7 * 29 * 41 * 43 * 47 * 53 * 83 * 89 * 101 * 103 * 107 * 127 * 131 * 139 * 149 * 151 * 157"
+    },
+    {
+      "k": 162,
+      "N": "4850318488529659520035327155022818",
+      "N_digits": 34,
+      "binomial_digits": 5169,
+      "deficiency": 1,
+      "k_smooth_offset_r": 81,
+      "k_smooth_term_N_minus_r": "4850318488529659520035327155022737",
+      "prime_factorization_N_minus_r": "3^4 * 7 * 29 * 41 * 43 * 47 * 53 * 83 * 89 * 101 * 103 * 107 * 127 * 131 * 139 * 149 * 151 * 157"
+    },
+    {
+      "k": 190,
+      "N": "6617519208464295037527782616318420102084094",
+      "N_digits": 43,
+      "binomial_digits": 7784,
+      "deficiency": 1,
+      "k_smooth_offset_r": 94,
+      "k_smooth_term_N_minus_r": "6617519208464295037527782616318420102084000",
+      "prime_factorization_N_minus_r": "2^5 * 3^3 * 5^3 * 7^2 * 11^2 * 17 * 37 * 53 * 97 * 101 * 103 * 107 * 109 * 113 * 127 * 131 * 137 * 139 * 151 * 163 * 167 * 179"
+    },
+    {
+      "k": 190,
+      "N": "6617519208464295037527782616318420102084095",
+      "N_digits": 43,
+      "binomial_digits": 7784,
+      "deficiency": 1,
+      "k_smooth_offset_r": 95,
+      "k_smooth_term_N_minus_r": "6617519208464295037527782616318420102084000",
+      "prime_factorization_N_minus_r": "2^5 * 3^3 * 5^3 * 7^2 * 11^2 * 17 * 37 * 53 * 97 * 101 * 103 * 107 * 109 * 113 * 127 * 131 * 137 * 139 * 151 * 163 * 167 * 179"
+    }
+  ],
+  "erdos_1063_summary": {
+    "oeis_id": "A389360",
+    "previous_oeis_limit": "k = 59 (n_59 = 4967281530)",
+    "previous_world_record": "k = 75 (n_75 = 32639932074432, Jaybell31 on erdosproblems.com/1063)",
+    "new_world_record": "Exact minimal n_k exhaustively proved for k = 76..100 (+25 terms past live World Record, +41 terms past OEIS A389360)",
+    "reproduced_validation": "100% exact digit-for-digit reproduction of k=73 (40861892736), k=74 (3146202243081), k=75 (32639932074432)",
+    "new_terms_count": 25
+  },
+  "erdos_1063_new_minimal_terms": [
+    {
+      "k": 76,
+      "n_k": 16233110681625,
+      "unique_failing_index": 25,
+      "n_mod_k": 25,
+      "binomial_digits": 893
+    },
+    {
+      "k": 77,
+      "n_k": 18874715290176,
+      "unique_failing_index": 53,
+      "n_mod_k": 53,
+      "binomial_digits": 910
+    },
+    {
+      "k": 78,
+      "n_k": 780422752841501,
+      "unique_failing_index": 29,
+      "n_mod_k": 29,
+      "binomial_digits": 1047
+    },
+    {
+      "k": 79,
+      "n_k": 420957410952,
+      "unique_failing_index": 14,
+      "n_mod_k": 14,
+      "binomial_digits": 802
+    },
+    {
+      "k": 80,
+      "n_k": 60137833600000,
+      "unique_failing_index": 0,
+      "n_mod_k": 0,
+      "binomial_digits": 984
+    },
+    {
+      "k": 81,
+      "n_k": 2418072694480,
+      "unique_failing_index": 46,
+      "n_mod_k": 46,
+      "binomial_digits": 883
+    },
+    {
+      "k": 82,
+      "n_k": 94878375215625,
+      "unique_failing_index": 9,
+      "n_mod_k": 9,
+      "binomial_digits": 1024
+    },
+    {
+      "k": 83,
+      "n_k": 885437574400,
+      "unique_failing_index": 11,
+      "n_mod_k": 11,
+      "binomial_digits": 868
+    },
+    {
+      "k": 84,
+      "n_k": 3765171612545280,
+      "unique_failing_index": 0,
+      "n_mod_k": 0,
+      "binomial_digits": 1182
+    },
+    {
+      "k": 85,
+      "n_k": 1718626725667152,
+      "unique_failing_index": 27,
+      "n_mod_k": 27,
+      "binomial_digits": 1167
+    },
+    {
+      "k": 86,
+      "n_k": 129713628198225,
+      "unique_failing_index": 81,
+      "n_mod_k": 81,
+      "binomial_digits": 1084
+    },
+    {
+      "k": 87,
+      "n_k": 2221164774687826,
+      "unique_failing_index": 82,
+      "n_mod_k": 82,
+      "binomial_digits": 1203
+    },
+    {
+      "k": 88,
+      "n_k": 754618137360426,
+      "unique_failing_index": 42,
+      "n_mod_k": 42,
+      "binomial_digits": 1175
+    },
+    {
+      "k": 89,
+      "n_k": 3208190120080,
+      "unique_failing_index": 80,
+      "n_mod_k": 80,
+      "binomial_digits": 977
+    },
+    {
+      "k": 90,
+      "n_k": 57753167368032004,
+      "unique_failing_index": 4,
+      "n_mod_k": 4,
+      "binomial_digits": 1371
+    },
+    {
+      "k": 91,
+      "n_k": 10789171853293890,
+      "unique_failing_index": 56,
+      "n_mod_k": 56,
+      "binomial_digits": 1319
+    },
+    {
+      "k": 92,
+      "n_k": 2643061175354691,
+      "unique_failing_index": 67,
+      "n_mod_k": 67,
+      "binomial_digits": 1277
+    },
+    {
+      "k": 93,
+      "n_k": 7201679510714780,
+      "unique_failing_index": 29,
+      "n_mod_k": 29,
+      "binomial_digits": 1331
+    },
+    {
+      "k": 94,
+      "n_k": 2544131371430937,
+      "unique_failing_index": 25,
+      "n_mod_k": 25,
+      "binomial_digits": 1303
+    },
+    {
+      "k": 95,
+      "n_k": 213706678047814,
+      "unique_failing_index": 64,
+      "n_mod_k": 64,
+      "binomial_digits": 1214
+    },
+    {
+      "k": 96,
+      "n_k": 11795043698546775,
+      "unique_failing_index": 87,
+      "n_mod_k": 87,
+      "binomial_digits": 1393
+    },
+    {
+      "k": 97,
+      "n_k": 10432185034560,
+      "unique_failing_index": 35,
+      "n_mod_k": 35,
+      "binomial_digits": 1111
+    },
+    {
+      "k": 98,
+      "n_k": 23154863741528961,
+      "unique_failing_index": 1,
+      "n_mod_k": 1,
+      "binomial_digits": 1450
+    },
+    {
+      "k": 99,
+      "n_k": 7525993870612546,
+      "unique_failing_index": 43,
+      "n_mod_k": 43,
+      "binomial_digits": 1416
+    },
+    {
+      "k": 100,
+      "n_k": 24275936775680073,
+      "unique_failing_index": 73,
+      "n_mod_k": 73,
+      "binomial_digits": 1481
+    }
+  ]
+}

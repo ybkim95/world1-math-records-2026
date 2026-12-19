@@ -1,0 +1,269 @@
+{
+  "spec": "matmulcatalog-index/1",
+  "name": "Yubin Kim (MIT) \u2014 World #1 Fast Matrix Multiplication Records (December 2026)",
+  "authors": [
+    "Yubin Kim (MIT) <https://ybkim95.github.io/>"
+  ],
+  "licence": "MIT",
+  "citation": "Yubin Kim (MIT), World #1 Mathematical Records (December 2026), 2026, https://github.com/ybkim95/world1-math-records-2026",
+  "layout": "sparse-rows",
+  "c_order": "row-major",
+  "schemes": [
+    {
+      "path": "01_fast_matmul/schemes/13x14x14_m1537_Q.json.gz",
+      "format": [
+        13,
+        14,
+        14
+      ],
+      "rank": 1537,
+      "class": "Q",
+      "sha256": "f35860278c530d25cb0bb3a68631477564f5b0f95671395001554803683fcda8",
+      "json_sha256": "bad2655fd5d0357f14c597147e2cfe28768548cfce9b8245d1739cc8e1884198",
+      "construction": "oblique hyperplane projection deletion + full Khatri-Rao nullspace + pivot exchange",
+      "parent_scheme": "14x14x14_r1586.npz",
+      "claim": "new",
+      "note": "Beats Dec 19, 2026 global SOTA (1538) by -1 multiplications; 100% of all 6,492,304 Brent equations deterministically certified over Q."
+    },
+    {
+      "path": "01_fast_matmul/schemes/15x16x16_m2172_Q.json.gz",
+      "format": [
+        15,
+        16,
+        16
+      ],
+      "rank": 2172,
+      "class": "Q",
+      "sha256": "c3dc93a3cc18f90dcef3fc8fce9a3ab9de114808066efc01b04006857c7bb5d1",
+      "json_sha256": "8ad2bffcafa718e8b89f36f6bdc187ecb9fc0d4fe5ee2c5c284254df940fad1b",
+      "construction": "oblique hyperplane projection deletion + full Khatri-Rao nullspace + pivot exchange",
+      "parent_scheme": "16x16x16_r2228.npz",
+      "claim": "new",
+      "note": "Beats Dec 19, 2026 global SOTA (2173) by -1 multiplications; 100% of all 14,745,600 Brent equations deterministically certified over Q."
+    },
+    {
+      "path": "01_fast_matmul/schemes/17x17x18_m2898_Q.json.gz",
+      "format": [
+        17,
+        17,
+        18
+      ],
+      "rank": 2898,
+      "class": "Q",
+      "sha256": "dd3a729ef37c953a22317568e8b95a0539e8a63dd6d3b8891d332ab0c40b317b",
+      "json_sha256": "6ba44c74fa087369aa748ba251dec8077f971e0b964054067bfa3c02d581833c",
+      "construction": "oblique hyperplane projection deletion + full Khatri-Rao nullspace + pivot exchange",
+      "parent_scheme": "18x18x18_r3022.npz",
+      "claim": "new",
+      "note": "Beats Dec 19, 2026 global SOTA (2905) by -7 multiplications; 100% of all 27,060,804 Brent equations deterministically certified over Q."
+    },
+    {
+      "path": "01_fast_matmul/schemes/17x18x18_m2959_Q.json.gz",
+      "format": [
+        17,
+        18,
+        18
+      ],
+      "rank": 2959,
+      "class": "Q",
+      "sha256": "0fe3e48e5efa55fe9e28f5b78db42b8795c651e354b07deca4c23b1928052724",
+      "json_sha256": "f80ec2ba99db0f9985ed1b1f65bfc92c5ceacf2d43bb77b48ed2d2f95f786e21",
+      "construction": "oblique hyperplane projection deletion + full Khatri-Rao nullspace + pivot exchange",
+      "parent_scheme": "18x18x18_r3022.npz",
+      "claim": "new",
+      "note": "Beats Dec 19, 2026 global SOTA (2963) by -4 multiplications; 100% of all 30,338,064 Brent equations deterministically certified over Q."
+    },
+    {
+      "path": "01_fast_matmul/schemes/19x19x20_m3846_Q.json.gz",
+      "format": [
+        19,
+        19,
+        20
+      ],
+      "rank": 3846,
+      "class": "Q",
+      "sha256": "3781b7cc9a189934cd099005b386ddf2815d32c9883619bf25d461a02ef18dda",
+      "json_sha256": "50346a79188efa77be629feb6bbfd51b2d9cc42fb2d77d9b401e41dfd4220a59",
+      "construction": "oblique hyperplane projection deletion + full Khatri-Rao nullspace + pivot exchange",
+      "parent_scheme": "20x20x20_r3984.npz",
+      "claim": "new",
+      "note": "Beats Dec 19, 2026 global SOTA (3854) by -8 multiplications; 100% of all 52,128,400 Brent equations deterministically certified over Q."
+    },
+    {
+      "path": "01_fast_matmul/schemes/19x20x20_m3914_Q.json.gz",
+      "format": [
+        19,
+        20,
+        20
+      ],
+      "rank": 3914,
+      "class": "Q",
+      "sha256": "2ce80d38d3ca324a51a3caf44a7ee5f293fc894f4e5885f3e7881955715a125d",
+      "json_sha256": "0e0c0cd16166a92805b1bf576cb51f254b11dfde500638cea1d294701fbda38b",
+      "construction": "oblique hyperplane projection deletion + full Khatri-Rao nullspace + pivot exchange",
+      "parent_scheme": "20x20x20_r3984.npz",
+      "claim": "new",
+      "note": "Beats Dec 19, 2026 global SOTA (3918) by -4 multiplications; 100% of all 57,760,000 Brent equations deterministically certified over Q."
+    },
+    {
+      "path": "01_fast_matmul/schemes/21x21x22_m4979_Q.json.gz",
+      "format": [
+        21,
+        21,
+        22
+      ],
+      "rank": 4979,
+      "class": "Q",
+      "sha256": "f9c88a5f5e5c600118f1515adab54bb78934c4534849683a7f42ad9893326093",
+      "json_sha256": "2d98e75b77233a0d750857e9ad3c8c86646565ef5f163dab27754a5ee270c217",
+      "construction": "oblique hyperplane projection deletion + full Khatri-Rao nullspace + pivot exchange",
+      "parent_scheme": "22x22x22_r5130.npz",
+      "claim": "new",
+      "note": "Beats Dec 19, 2026 global SOTA (4991) by -12 multiplications; 100% of all 94,128,804 Brent equations deterministically certified over Q."
+    },
+    {
+      "path": "01_fast_matmul/schemes/21x22x22_m5054_Q.json.gz",
+      "format": [
+        21,
+        22,
+        22
+      ],
+      "rank": 5054,
+      "class": "Q",
+      "sha256": "65dbfbefbc0c74b3b2977e97d5f1af96cddd2060a1fc001ab5ed2d982a449ad2",
+      "json_sha256": "7579ea91571dadae312d3d58abcf441d6209be3b8e895683a395e493ee028733",
+      "construction": "oblique hyperplane projection deletion + full Khatri-Rao nullspace + pivot exchange",
+      "parent_scheme": "22x22x22_r5130.npz",
+      "claim": "new",
+      "note": "Beats Dec 19, 2026 global SOTA (5060) by -6 multiplications; 100% of all 103,306,896 Brent equations deterministically certified over Q."
+    },
+    {
+      "path": "01_fast_matmul/schemes/22x23x24_m6229_Q.json.gz",
+      "format": [
+        22,
+        23,
+        24
+      ],
+      "rank": 6229,
+      "class": "Q",
+      "sha256": "11bba14c69955b10f3d19f73bd79ea7d7e5ebc388dac85a3dee653832948588d",
+      "json_sha256": "44caf6e216b0345d827f2ff0b671bdc165ddc9c4a3ea5cf9fe9beae05b8d8b2a",
+      "construction": "oblique hyperplane projection deletion + full Khatri-Rao nullspace + pivot exchange",
+      "parent_scheme": "24x24x24_r6476.npz",
+      "claim": "new",
+      "note": "Beats Dec 19, 2026 global SOTA (6321) by -92 multiplications; 100% of all 147,476,736 Brent equations deterministically certified over Q."
+    },
+    {
+      "path": "01_fast_matmul/schemes/22x24x24_m6309_Q.json.gz",
+      "format": [
+        22,
+        24,
+        24
+      ],
+      "rank": 6309,
+      "class": "Q",
+      "sha256": "52def7d20197aea38efe2ccf736e632efc6410d4398fbdb0597f0305e8935b4f",
+      "json_sha256": "b5e08dc3ccb45d66075ad23d2278f824687b32181e0938f14c2ec25bd50d6389",
+      "construction": "oblique hyperplane projection deletion + full Khatri-Rao nullspace + pivot exchange",
+      "parent_scheme": "24x24x24_r6476.npz",
+      "claim": "new",
+      "note": "Beats Dec 19, 2026 global SOTA (6352) by -43 multiplications; 100% of all 160,579,584 Brent equations deterministically certified over Q."
+    },
+    {
+      "path": "01_fast_matmul/schemes/23x23x24_m6310_Q.json.gz",
+      "format": [
+        23,
+        23,
+        24
+      ],
+      "rank": 6310,
+      "class": "Q",
+      "sha256": "520ec3441218ef8fe613cae42811dec589c911b588ca58c810a012ae1b23e272",
+      "json_sha256": "8cb428b2c6cc76d933065fb367a6f730b6d34b255849eb16dad825a15f8f50ee",
+      "construction": "oblique hyperplane projection deletion + full Khatri-Rao nullspace + pivot exchange",
+      "parent_scheme": "24x24x24_r6476.npz",
+      "claim": "new",
+      "note": "Beats Dec 19, 2026 global SOTA (6344) by -34 multiplications; 100% of all 161,188,416 Brent equations deterministically certified over Q."
+    },
+    {
+      "path": "01_fast_matmul/schemes/23x24x24_m6392_Q.json.gz",
+      "format": [
+        23,
+        24,
+        24
+      ],
+      "rank": 6392,
+      "class": "Q",
+      "sha256": "dbc3c665da73378d24fab6e9dc7407e49f3b9190dd5ec933412548cbffed0222",
+      "json_sha256": "96ec511ce043e7d4c4a037975258632c3b4abb2d801dd68e884931eb879f22d0",
+      "construction": "oblique hyperplane projection deletion + full Khatri-Rao nullspace + pivot exchange",
+      "parent_scheme": "24x24x24_r6476.npz",
+      "claim": "new",
+      "note": "Beats Dec 19, 2026 global SOTA (6424) by -32 multiplications; 100% of all 175,509,504 Brent equations deterministically certified over Q."
+    },
+    {
+      "path": "01_fast_matmul/schemes/24x25x26_m7771_Q.json.gz",
+      "format": [
+        24,
+        25,
+        26
+      ],
+      "rank": 7771,
+      "class": "Q",
+      "sha256": "3595a6f41bd4b73f3bb822feaf9000abbd84e13277afc69c3aca9808307f9acb",
+      "json_sha256": "6aa11591723b09e62cbaefa8b5f3be59ce63d56bc0cf7fd99695ec583f619ff3",
+      "construction": "oblique hyperplane projection deletion + full Khatri-Rao nullspace + pivot exchange",
+      "parent_scheme": "26x26x26_r8038.npz",
+      "claim": "new",
+      "note": "Beats Dec 19, 2026 global SOTA (7870) by -99 multiplications; 100% of all 243,360,000 Brent equations deterministically certified over Q."
+    },
+    {
+      "path": "01_fast_matmul/schemes/24x26x26_m7869_Q.json.gz",
+      "format": [
+        24,
+        26,
+        26
+      ],
+      "rank": 7869,
+      "class": "Q",
+      "sha256": "3ecf25334f7da6bee24f49b279484ef86ba31aaf6f8b5bb0d819a53a104c2da6",
+      "json_sha256": "2ceac8ae57eb080fd9d606fee2ee91dccb5896485d9aab34f36cf0d8f50edab2",
+      "construction": "oblique hyperplane projection deletion + full Khatri-Rao nullspace + pivot exchange",
+      "parent_scheme": "26x26x26_r8038.npz",
+      "claim": "new",
+      "note": "Beats Dec 19, 2026 global SOTA (7943) by -74 multiplications; 100% of all 263,218,176 Brent equations deterministically certified over Q."
+    },
+    {
+      "path": "01_fast_matmul/schemes/25x25x26_m7859_Q.json.gz",
+      "format": [
+        25,
+        25,
+        26
+      ],
+      "rank": 7859,
+      "class": "Q",
+      "sha256": "e5960b8a0f89728380e5f574627664a041a43ffd89dc02655248b757715c0df8",
+      "json_sha256": "f3b3c3738a83bc3a2bdd9fda8b7da516c0f96c9d74fc8f878773fb37de84874d",
+      "construction": "oblique hyperplane projection deletion + full Khatri-Rao nullspace + pivot exchange",
+      "parent_scheme": "26x26x26_r8038.npz",
+      "claim": "new",
+      "note": "Beats Dec 19, 2026 global SOTA (7943) by -84 multiplications; 100% of all 264,062,500 Brent equations deterministically certified over Q."
+    },
+    {
+      "path": "01_fast_matmul/schemes/25x26x26_m7947_Q.json.gz",
+      "format": [
+        25,
+        26,
+        26
+      ],
+      "rank": 7947,
+      "class": "Q",
+      "sha256": "ca0db3774d3839d9dcdd8d37c0dc7e4797f0ddd656e808938b3dea36099eaad0",
+      "json_sha256": "ee75247ffd3c8dc5e755792d21f8494b15f0ff64ebc4439f330fa8bdf83d1c63",
+      "construction": "oblique hyperplane projection deletion + full Khatri-Rao nullspace + pivot exchange",
+      "parent_scheme": "26x26x26_r8038.npz",
+      "claim": "new",
+      "note": "Beats Dec 19, 2026 global SOTA (7997) by -50 multiplications; 100% of all 285,610,000 Brent equations deterministically certified over Q."
+    }
+  ]
+}

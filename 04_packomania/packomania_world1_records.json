@@ -1,0 +1,134 @@
+{
+  "author": "Yubin Kim (MIT)",
+  "date": "2026-12-19",
+  "precision": "60-digit Decimal exact verification (strict zero violation, min_slack > 0)",
+  "count": 14,
+  "records": [
+    {
+      "category": "ccic",
+      "N": 39,
+      "file": "ccic39_yubinkim.pck",
+      "new_radius": "0.577208219053437732",
+      "live_record_dec19_2026": "0.576957659885",
+      "gain": "+2.505592e-04",
+      "pending_status_dec19_2026": "CLEAR"
+    },
+    {
+      "category": "ccir",
+      "N": 89,
+      "file": "ccir89_yubinkim.pck",
+      "new_radius": "0.140190229891960721",
+      "live_record_dec19_2026": "0.140091849673192369740059823651",
+      "gain": "+9.838022e-05",
+      "pending_status_dec19_2026": "CLEAR"
+    },
+    {
+      "category": "ccis",
+      "N": 49,
+      "file": "ccis49_yubinkim.pck",
+      "new_radius": "0.445528819563608038",
+      "live_record_dec19_2026": "0.445518731290",
+      "gain": "+1.008827e-05",
+      "pending_status_dec19_2026": "CLEAR"
+    },
+    {
+      "category": "ccic",
+      "N": 48,
+      "file": "ccic48_yubinkim.pck",
+      "new_radius": "0.573242177089924722",
+      "live_record_dec19_2026": "0.573236312368",
+      "gain": "+5.864722e-06",
+      "pending_status_dec19_2026": "CLEAR"
+    },
+    {
+      "category": "ccic",
+      "N": 44,
+      "file": "ccic44_yubinkim.pck",
+      "new_radius": "0.574817468389806786",
+      "live_record_dec19_2026": "0.574811898007",
+      "gain": "+5.570383e-06",
+      "pending_status_dec19_2026": "CLEAR"
+    },
+    {
+      "category": "ccic",
+      "N": 46,
+      "file": "ccic46_yubinkim.pck",
+      "new_radius": "0.573761077567409130",
+      "live_record_dec19_2026": "0.573756098718",
+      "gain": "+4.978849e-06",
+      "pending_status_dec19_2026": "CLEAR"
+    },
+    {
+      "category": "ccis",
+      "N": 74,
+      "file": "ccis74_yubinkim.pck",
+      "new_radius": "0.427562668977164685",
+      "live_record_dec19_2026": "0.427562001239",
+      "gain": "+6.677382e-07",
+      "pending_status_dec19_2026": "CLEAR"
+    },
+    {
+      "category": "ccic",
+      "N": 33,
+      "file": "ccic33_yubinkim.pck",
+      "new_radius": "0.580106391765926949",
+      "live_record_dec19_2026": "0.580106222028",
+      "gain": "+1.697379e-07",
+      "pending_status_dec19_2026": "CLEAR"
+    },
+    {
+      "category": "ccir",
+      "N": 58,
+      "file": "ccir58_yubinkim.pck",
+      "new_radius": "0.172253970906320892",
+      "live_record_dec19_2026": "0.172253844385",
+      "gain": "+1.265213e-07",
+      "pending_status_dec19_2026": "CLEAR"
+    },
+    {
+      "category": "ccis",
+      "N": 72,
+      "file": "ccis72_yubinkim.pck",
+      "new_radius": "0.428725009207297154",
+      "live_record_dec19_2026": "0.428724889646",
+      "gain": "+1.195613e-07",
+      "pending_status_dec19_2026": "CLEAR"
+    },
+    {
+      "category": "ccir",
+      "N": 100,
+      "file": "ccir100_yubinkim.pck",
+      "new_radius": "0.132383264770432139",
+      "live_record_dec19_2026": "0.132383192802",
+      "gain": "+7.196843e-08",
+      "pending_status_dec19_2026": "CLEAR"
+    },
+    {
+      "category": "ccir",
+      "N": 55,
+      "file": "ccir55_yubinkim.pck",
+      "new_radius": "0.176659200357732150",
+      "live_record_dec19_2026": "0.176659147213",
+      "gain": "+5.314473e-08",
+      "pending_status_dec19_2026": "CLEAR"
+    },
+    {
+      "category": "ccib",
+      "N": 68,
+      "file": "ccib68_yubinkim.pck",
+      "new_radius": "0.208053062129091644",
+      "live_record_dec19_2026": "0.208053046553",
+      "gain": "+1.557609e-08",
+      "pending_status_dec19_2026": "CLEAR"
+    },
+    {
+      "category": "ccis",
+      "N": 65,
+      "file": "ccis65_yubinkim.pck",
+      "new_radius": "0.432770198426065159",
+      "live_record_dec19_2026": "0.432770186737",
+      "gain": "+1.168907e-08",
+      "pending_status_dec19_2026": "CLEAR"
+    }
+  ]
+}
