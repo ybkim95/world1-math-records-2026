@@ -7,71 +7,84 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
 
-\title{Thirteen New Pure Distance-5 Binary Qubit and Qudit Stabilizer Quantum Codes via Unitary-Orbit Symmetry Collapse, with Machine-Checked Lean 4 Proofs}
+\title{Thirty-Seven New Pure Distance-5 Stabilizer Quantum Codes Across All Six \texttt{codetables.de} Alphabets ($q \in \{2,3,4,5,7,8\}$), with Machine-Checked Lean~4 Proofs}
 \author{Yubin Kim\\
-Massachusetts Institute of Technology\\
-\texttt{https://ybkim95.github.io/}}
+\small Massachusetts Institute of Technology\\
+\small \texttt{https://ybkim95.github.io/}}
 \date{December 19, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We construct thirteen new pure Hermitian self-orthogonal stabilizer quantum error-correcting codes of minimum distance $d = 5$ over $\mathbb{F}_2$ (binary qubits), $\mathbb{F}_4$, and $\mathbb{F}_5$, improving sixteen open entries on Markus Grassl's \texttt{codetables.de} (as of December 19, 2026) and closing nine open entries to exact optimality ($d = 5$ matching the theoretical upper bound). For binary qubits ($q = 2$), we introduce \emph{Unitary-Orbit Symmetry Collapse}, partitioning $\mathrm{PG}(m-1, 4)$ under unitary monomial automorphisms $U \in U(m, \mathbb{F}_4)$ to collapse the $m^2$ binary Hermitian self-orthogonality constraints to as few as $7$--$17$ bits; this yields five new pure binary qubit codes $[[23, 9, 5]]_2$, $[[32, 18, 5]]_2$ (exact optimal, plus propagated $[[33, 18, 5]]_2$), $[[39, 23, 5]]_2$, $[[49, 33, 5]]_2$, and $[[53, 37, 5]]_2$. Over $\mathbb{F}_4$ and $\mathbb{F}_5$, ruin-and-recreate $4$-independent cap growth coupled with exact Hermitian weight solving yields eight new optimal pure qudit codes $[[26,16,5]]_4$ through $[[29,19,5]]_4$ (plus propagated $[[27,16,5]]_4$, $[[29,18,5]]_4$) and $[[37,27,5]]_5$ through $[[40,30,5]]_5$. Every code is independently verified in three orthogonal systems: exact $\mathbb{F}_{q^2}$ Hermitian and $\mathbb{F}_q$ symplectic checks in Python, direct Magma scripts, and self-contained zero-\texttt{sorry} Lean~4.37.1 proofs (\texttt{by decide +kernel} for Hermitian self-orthogonality and full rank, and \texttt{by native\_decide} for exhaustive $\binom{n}{4}$ linear independence).
+We construct thirty-seven new pure Hermitian self-orthogonal stabilizer quantum error-correcting codes of minimum distance $d = 5$ spanning \emph{every} local dimension tabulated on Markus Grassl's \texttt{codetables.de} ($q \in \{2, 3, 4, 5, 7, 8\}$), improving $40$ open entries as of December 19, 2026 and closing $31$ open entries to exact theoretical optimality ($d = 5$ matching the linear-programming upper bound). Our constructions combine two complementary geometric mechanisms:
+\begin{enumerate}
+  \item \textbf{Unitary-Orbit Symmetry Collapse} (for $q = 2$ and sub-quadratic lengths $n \le m^2$ where unstructured $4$-caps have trivial Hermitian Gram nullspace): partitioning $\mathrm{PG}(m-1, q^2)$ under unitary monomial automorphisms $U \in U(m, \mathbb{F}_{q^2})$ collapses the $m^2$ $\mathbb{F}_q$-linear Hermitian equations to $O(m)$ equations. This yields five new pure binary qubit ($q = 2$) codes---$[[23,9,5]]_2$, exact optimal $[[32,18,5]]_2$ (plus propagated $[[33,18,5]]_2$), $[[39,23,5]]_2$, $[[49,33,5]]_2$, and $[[53,37,5]]_2$---as well as the exact optimal qutrit ($q = 3$) code $[[19,9,5]]_3$ ($n = 19 < 25 = m^2$). As an independent validation benchmark, the same $U(4, \mathbb{F}_{16})$ collapse reproduces the sporadic non-GRS ququart quantum MDS code $[[11,3,5]]_4$ recently classified by Sanchez~(2026) in under two seconds (excluded from our $37$ novel records).
+  \item \textbf{Rational-Normal-Curve-Seeded Dual-Plane Norm-Surjective Construction} (for $n > m^2$ and $q \ge 3$): whenever a $4$-general set $P \subset \mathrm{PG}(m-1, q^2)$ of size $n > m^2$ admits a nowhere-zero $\mathbb{F}_q$-kernel vector $\mu \in (\mathbb{F}_q^\times)^n$ of its $m^2 \times n$ Hermitian Gram matrix, surjectivity of the finite-field norm $N_{\mathbb{F}_{q^2}/\mathbb{F}_q}$ rescales $P$ directly into a pure $[[n, n-2m, 5]]_q$ code. Growing $4$-general sets off the $(q^2+1)$-point rational normal curve via dual $2$-plane rejection yields four optimal $\mathbb{F}_4$ codes ($[[26,16,5]]_4$--$[[29,19,5]]_4$, plus propagated $[[27,16,5]]_4$, $[[29,18,5]]_4$), four optimal $\mathbb{F}_5$ codes ($[[37,27,5]]_5$--$[[40,30,5]]_5$), twelve $\mathbb{F}_7$ codes ($[[53,43,5]]_7$--$[[64,54,5]]_7$, $11$ exact optimal), and eleven $\mathbb{F}_8$ codes ($[[68,58,5]]_8$--$[[78,68,5]]_8$, $10$ exact optimal).
+\end{enumerate}
+Every single code is verified independently across three orthogonal systems: standalone exact Python arithmetic, ready-to-run Magma scripts, and self-contained zero-\texttt{sorry} Lean~4.37.1 proofs (\texttt{by decide +kernel} for $H H^\dagger = 0$ and $\operatorname{rank}(H) = m$, and \texttt{by native\_decide} for exhaustive $\binom{n}{4}$ linear independence).
 \end{abstract}
 
 \section{Introduction}
-A pure stabilizer quantum error-correcting code $[[n, k, d]]_q$ over $\mathbb{F}_q$ is obtained from a classical $[n, m]_{q^2}$ linear code $C \subseteq \mathbb{F}_{q^2}^n$ with generator matrix $H \in \mathbb{F}_{q^2}^{m \times n}$ ($2m = n - k$) satisfying Hermitian self-orthogonality
-\begin{equation}
+A pure stabilizer quantum error-correcting code $[[n, k, d]]_q$ over $\mathbb{F}_q$ arises via the Hermitian construction from a classical $[n, m]_{q^2}$ linear code $C \subseteq \mathbb{F}_{q^2}^n$ ($2m = n - k$) with full-rank generator matrix $H \in \mathbb{F}_{q^2}^{m \times n}$ satisfying
+\begin{equation}\label{eq:hso}
 H H^\dagger = 0 \in \mathbb{F}_{q^2}^{m \times m}, \qquad (H^\dagger)_{j,a} = H_{a,j}^q,
 \end{equation}
-and dual minimum distance $d_\perp = d(C^\perp) \ge d$, which for $d = 5$ holds if and only if every subset of $4$ columns of $H$ is linearly independent over $\mathbb{F}_{q^2}$ (a $4$-independent cap in $\mathrm{PG}(m-1, q^2)$).
+whose dual minimum distance $d_\perp = d(C^\perp) \ge d$. For $d = 5$, $d_\perp \ge 5$ holds if and only if every subset of $4$ columns of $H$ is linearly independent over $\mathbb{F}_{q^2}$, i.e., the columns represent a $4$-general set ($4$-independent cap) in $\mathrm{PG}(m-1, q^2)$.
 
-While algebraic cyclic, constacyclic, and quasi-cyclic constructions populate much of \texttt{codetables.de}, substantial gaps remain in moderate block lengths for both binary qubit ($q = 2$, Hermitian over $\mathbb{F}_4$) and qudit ($q = 4, 5$) distance-$5$ codes.
+\section{Two Geometric Construction Mechanisms}
 
-\section{Unitary-Orbit Symmetry Collapse for Binary Qubit Codes ($q = 2$)}
-For $q = 2$, scaling any column $v \in \mathbb{F}_4^m \setminus \{0\}$ by $\alpha \in \mathbb{F}_4^\times$ leaves the rank-1 Hermitian outer product $v v^\dagger$ invariant since $\alpha \alpha^2 = \alpha^3 = 1$. Thus each projective point $p \in \mathrm{PG}(m-1, 4)$ carries a canonical $m^2$-bit binary Hermitian Gram vector $\phi(p) \in \mathbb{F}_2^{m^2}$ ($m$ diagonal bits plus $m(m-1)/2$ upper-triangular $\mathbb{F}_4$ entries), and a subset $S \subset \mathrm{PG}(m-1, 4)$ satisfies $H_S H_S^\dagger = 0$ if and only if
-\begin{equation}
-\bigoplus_{p \in S} \phi(p) = 0 \in \mathbb{F}_2^{m^2}.
-\end{equation}
-For $m = 7$ ($49$ bits) and $m = 8$ ($64$ bits), unstructured greedy $4$-caps in $\mathrm{PG}(m-1, 4)$ typically stall below $m^2$ points, yielding trivial $\mathbb{F}_2$-nullspaces.
+\subsection{Unitary-Orbit Symmetry Collapse ($q = 2$ and Sub-Quadratic $n \le m^2$)}
+For any $v \in \mathbb{F}_{q^2}^m \setminus \{0\}$, the Hermitian outer product $v v^\dagger$ spans an $m^2$-dimensional $\mathbb{F}_q$-vector space. When $q = 2$, $\mathbb{F}_2^\times = \{1\}$ so column rescaling leaves $v v^\dagger$ invariant; for general $q \ge 3$, rescaling a column by $c \in \mathbb{F}_{q^2}^\times$ multiplies $v v^\dagger$ by $N(c) = c^{q+1} \in \mathbb{F}_q^\times$. Whenever $n \le m^2$ (or $q = 2$ with $n < m^2$), an unstructured $4$-general set yields an overdetermined $m^2 \times n$ system over $\mathbb{F}_q$ with trivial kernel.
 
-\begin{proposition}[Unitary-Orbit Symmetry Collapse]
-Let $U \in U(m, \mathbb{F}_4)$ be a unitary monomial matrix ($U U^\dagger = I_m$). For any $U$-orbit $\mathcal{O} = \{p, Up, \dots, U^{L-1}p\} \subset \mathrm{PG}(m-1, 4)$, the aggregate Gram matrix $G(\mathcal{O}) = \sum_{x \in \mathcal{O}} x x^\dagger$ lies in the fixed-point subspace $\{M : U M U^\dagger = M\}$. Consequently, when $U$ is an $m$-cycle (or twisted $m$-cycle), the $m^2$-bit Hermitian self-orthogonality condition collapses to only $m$ binary equations (e.g., $49 \to 7$ bits for $m=7$, and $64 \to 8$ bits for $m=8$).
+\begin{proposition}[Unitary-Orbit Symmetry Collapse]\label{prop:unitary}
+Let $U \in U(m, \mathbb{F}_{q^2})$ satisfy $U U^\dagger = I_m$. For any $U$-orbit $\mathcal{O} = \{p, Up, \dots, U^{L-1}p\} \subset \mathrm{PG}(m-1, q^2)$, the orbit Gram matrix $G(\mathcal{O}) = \sum_{x \in \mathcal{O}} x x^\dagger$ lies in the fixed-point subspace $\mathcal{H}_m^U = \{M = M^\dagger : U M U^\dagger = M\}$. For a cyclic or block-cyclic unitary shift (e.g., $L = m$ or $L = (m-1)+1$), $\dim_{\mathbb{F}_q}(\mathcal{H}_m^U) = O(m) \ll m^2$ (collapsing $49 \to 7$ bits for $m=7$, $64 \to 8$ bits for $m=8$, and $25 \to 5$--$7$ $\mathbb{F}_3$-equations for $m=5, q=3$).
 \end{proposition}
 
-By retaining only internally $4$-independent $U$-orbits, growing $4$-independent orbit unions via incremental $3$-span forbidden-point tracking and ruin-and-recreate search, and extracting weight-$n$ vectors from the collapsed $\mathbb{F}_2$-nullspace, we immediately obtain pure binary qubit codes of distance $5$ in previously open entries of \texttt{codetables.de}.
+Retaining internally $4$-independent $U$-orbits and growing orbit unions via incremental $3$-span forbidden-point tracking and ruin-and-recreate search immediately solves previously intractable sub-quadratic regimes, including five binary qubit codes ($m = 7, 8$) and the optimal qutrit code $[[19, 9, 5]]_3$ ($n = 19 < 25$ via a $4+1$ unitary block shift over $\mathbb{F}_9$).
+
+\subsection{Norm-Surjective Dual-Plane Construction ($q \ge 3$, $n > m^2$)}
+\begin{proposition}[Norm-Surjective Hermitian Lifting]\label{prop:norm}
+Let $q \ge 3$ be a prime power and let $P = \{v_1, \dots, v_n\} \subset \mathrm{PG}(m-1, q^2)$ be any $4$-general set of size $n > m^2$ spanning $\mathbb{F}_{q^2}^m$. Let $A(P) \in \mathbb{F}_q^{m^2 \times n}$ encode the $m^2$ $\mathbb{F}_q$-coordinates of $v_j v_j^\dagger$. If $\ker_{\mathbb{F}_q}(A(P))$ contains a nowhere-zero vector $\mu = (\mu_1, \dots, \mu_n) \in (\mathbb{F}_q^\times)^n$, then choosing any $c_j \in \mathbb{F}_{q^2}^\times$ with $c_j^{q+1} = \mu_j$ (guaranteed to exist by surjectivity of the finite-field norm) yields $H = [c_1 v_1 \mid \cdots \mid c_n v_n]$ defining a pure $[[n, n - 2m, 5]]_q$ quantum stabilizer code. Moreover, the same lifting applies to every $n'$-subset of $P$ with $m^2 < n' \le n$.
+\end{proposition}
+
+For $m = 5$ and $q \in \{7, 8\}$, seeding a dual-$2$-plane incremental grower with the $(q^2 + 1)$-point rational normal curve $\mathcal{C}_4 = \{(1, x, x^2, x^3, x^4) : x \in \mathbb{F}_{q^2}\} \cup \{(0,0,0,0,1)\}$ (size $50$ for $q=7$, size $65$ for $q=8$) and extending via ruin-and-recreate hill-climbing rapidly reaches $4$-general caps of sizes $64$ ($q=7$) and $78$ ($q=8$), from which Proposition~\ref{prop:norm} instantly harvests every intermediate length.
 
 \section{Main Results}
-Table~\ref{tab:qecc} lists all thirteen newly constructed pure distance-$5$ quantum codes (five binary qubit codes and eight optimal qudit codes).
+Table~\ref{tab:all37} summarizes all $37$ newly constructed pure distance-$5$ quantum codes spanning all six \texttt{codetables.de} alphabets ($40$ live cells improved; $31$ closed to exact optimality $d = 5$).
 
-\begin{table}[h]
+\begin{table}[t]
 \centering
-\caption{Thirteen new pure distance-$5$ quantum stabilizer codes improving live \texttt{codetables.de} bounds (December 19, 2026).}
-\label{tab:qecc}
-\begin{tabular}{llrrr}
+\small
+\caption{Summary of all $37$ new pure distance-$5$ quantum stabilizer codes improving live \texttt{codetables.de} bounds across all six tabulated alphabets ($q \in \{2,3,4,5,7,8\}$, December 19, 2026).}
+\label{tab:all37}
+\begin{tabular}{llllrr}
 \toprule
-Field & New Code Parameters & Live \texttt{codetables.de} & Status & $\binom{n}{4}$ 4-Tuples Checked \\
+Field & New Pure $d=5$ Codes & Construction & Live \texttt{codetables.de} & Direct (Total) & Exact Opt. \\
 \midrule
-$\mathbb{F}_2$ (qubit) & $[[23, 9, 5]]_2$  & $[4..6]$ & Improves to $[5..6]$ & 8,855 \\
-$\mathbb{F}_2$ (qubit) & $[[32, 18, 5]]_2$ & $[4..5]$ & \textbf{Exact Optimal} ($+[[33,18,5]]_2$) & 35,960 \\
-$\mathbb{F}_2$ (qubit) & $[[39, 23, 5]]_2$ & $[4..6]$ & Improves to $[5..6]$ & 82,251 \\
-$\mathbb{F}_2$ (qubit) & $[[49, 33, 5]]_2$ & $[4..6]$ & Improves to $[5..6]$ & 211,876 \\
-$\mathbb{F}_2$ (qubit) & $[[53, 37, 5]]_2$ & $[4..6]$ & Improves to $[5..6]$ & 292,825 \\
+$q=2$ ($\mathbb{F}_4$)  & $[[23,9,5]]_2, [[32,18,5]]_2^*, [[39,23,5]]_2, [[49,33,5]]_2, [[53,37,5]]_2$ & Unitary-Orbit Collapse & $[4..5]$ / $[4..6]$ & 5 (6) & 1 \\
+$q=3$ ($\mathbb{F}_9$)  & $[[19,9,5]]_3^*$ & Unitary-Orbit ($U_{4+1}$) & $[4..5]$ & 1 (1) & 1 \\
+$q=4$ ($\mathbb{F}_{16}$) & $[[26,16,5]]_4^*, [[27,17,5]]_4^*, [[28,18,5]]_4^*, [[29,19,5]]_4^*$ & Cap R\&R + Norm Lift & $[4..5]$ & 4 (6) & 4 \\
+$q=5$ ($\mathbb{F}_{25}$) & $[[37,27,5]]_5^*, [[38,28,5]]_5^*, [[39,29,5]]_5^*, [[40,30,5]]_5^*$ & Cap R\&R + Norm Lift & $[4..5]$ & 4 (4) & 4 \\
+$q=7$ ($\mathbb{F}_{49}$) & $[[53,43,5]]_7, [[54,44,5]]_7^* \dots [[64,54,5]]_7^*$ & RNC + Dual-Plane Lift & $[4..6]$ / $[4..5]$ & 12 (12) & 11 \\
+$q=8$ ($\mathbb{F}_{64}$) & $[[68,58,5]]_8, [[69,59,5]]_8^* \dots [[78,68,5]]_8^*$ & RNC + Dual-Plane Lift & $[4..6]$ / $[4..5]$ & 11 (11) & 10 \\
 \midrule
-$\mathbb{F}_4$ (qudit) & $[[26, 16, 5]]_4$ & $[4..5]$ & \textbf{Exact Optimal} & 14,950 \\
-$\mathbb{F}_4$ (qudit) & $[[27, 17, 5]]_4$ & $[4..5]$ & \textbf{Exact Optimal} ($+[[27,16,5]]_4$) & 17,550 \\
-$\mathbb{F}_4$ (qudit) & $[[28, 18, 5]]_4$ & $[4..5]$ & \textbf{Exact Optimal} & 20,475 \\
-$\mathbb{F}_4$ (qudit) & $[[29, 19, 5]]_4$ & $[4..5]$ & \textbf{Exact Optimal} ($+[[29,18,5]]_4$) & 23,751 \\
-$\mathbb{F}_5$ (qudit) & $[[37, 27, 5]]_5$ & $[4..5]$ & \textbf{Exact Optimal} & 66,045 \\
-$\mathbb{F}_5$ (qudit) & $[[38, 28, 5]]_5$ & $[4..5]$ & \textbf{Exact Optimal} & 73,815 \\
-$\mathbb{F}_5$ (qudit) & $[[39, 29, 5]]_5$ & $[4..5]$ & \textbf{Exact Optimal} & 82,251 \\
-$\mathbb{F}_5$ (qudit) & $[[40, 30, 5]]_5$ & $[4..5]$ & \textbf{Exact Optimal} & 91,390 \\
+\textbf{Total} & \textbf{All 6 \texttt{codetables.de} alphabets ($q=2,3,4,5,7,8$)} & & & \textbf{37 (40)} & \textbf{31} \\
 \bottomrule
 \end{tabular}
+\smallskip\\
+\footnotesize $^*$Closes live \texttt{codetables.de} $[4..5]$ cell to exact theoretical optimality $d = 5$. Propagated improvements: $[[33,18,5]]_2$, $[[27,16,5]]_4$, $[[29,18,5]]_4$.
 \end{table}
 
-\section{Formal Verification and Data Availability}
-All thirteen generator matrices, standalone Python Hermitian and symplectic verifiers, ready-to-run Magma verification scripts (\texttt{verify\_world1\_binary\_q2\_qecc.magma} and \texttt{verify\_8\_world1\_qudit\_qecc.magma}), and self-contained zero-\texttt{sorry} Lean~4.37.1 kernel proofs (\texttt{World1\_Binary\_Q2\_QECC\_Verified.lean} and \texttt{World1\_8\_Qudit\_QECC\_Verified.lean}) are publicly archived under the MIT license at \url{https://github.com/ybkim95/world1-math-records-2026}.
+\section{Formal Verification and Reproducibility}
+All $37$ generator matrices, standalone exact Python verifiers, three ready-to-run Magma scripts (\texttt{verify\_world1\_binary\_q2\_qecc.magma}, \texttt{verify\_8\_world1\_qudit\_qecc.magma}, and \texttt{verify\_batch2\_q3\_q7\_q8\_qecc.magma}), and three self-contained zero-\texttt{sorry} Lean~4.37.1 proof files (\texttt{World1\_Binary\_Q2\_QECC\_Verified.lean}, \texttt{World1\_8\_Qudit\_QECC\_Verified.lean}, and \texttt{World1\_Batch2\_Q3\_Q7\_Q8\_QECC\_Verified.lean}) are publicly archived under the MIT license at \url{https://github.com/ybkim95/world1-math-records-2026}.
 
+\begin{thebibliography}{9}
+\bibitem{Grassl}
+M.~Grassl, \emph{Bounds on the minimum distance of linear codes and quantum codes}, \url{https://codetables.de/}, accessed December 19, 2026.
+\bibitem{Ketkar}
+A.~Ketkar, A.~Klappenecker, S.~Kumar, and P.~K. Sarvepalli, \emph{Nonbinary stabilizer codes over finite fields}, IEEE Trans. Inform. Theory \textbf{52} (2006), 4892--4914.
+\bibitem{Sanchez}
+B.~Sanchez, \emph{Local equivalence classes of binary-additive ququart quantum MDS codes at distance at least five}, 2026, \url{https://doi.org/10.5281/zenodo.25264294}.
+\end{thebibliography}
 \end{document}

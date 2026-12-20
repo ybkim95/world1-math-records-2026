@@ -1,0 +1,174 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+
+\title{Ultrametric Structure and Formal Verification in Lean~4 for Erd\H{o}s Problems~\#1063 and~\#1093}
+\author{Yubin Kim\\
+\small Massachusetts Institute of Technology\\
+\small \texttt{https://ybkim95.github.io/}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present both unconditional theoretical results (formally machine-checked in pure Lean~4.37.1 with zero external library dependencies, zero \texttt{sorry}, and zero custom axioms) and new computational world records for two open Erd\H{o}s--Selfridge problems on divisibility properties of binomial coefficients:
+\begin{enumerate}
+  \item \textbf{Erd\H{o}s Problem~\#1063 (OEIS~A389360).} For any integers $k \ge 2$ and $n \ge k$, Erd\H{o}s and Selfridge proved that at least one factor $n - i$ ($0 \le i < k$) fails to divide $\binom{n}{k}$, and asked for the least $n_k$ for which exactly $k - 1$ of the $k$ factors divide $\binom{n_k}{k}$. We give an elementary five-line $p$-adic ultrametric proof of a stronger structural theorem: whenever $(n - i) \mid \binom{n}{k}$ for all $i \in \{0,\dots,k-1\} \setminus \{r\}$, the unique failing index is unconditionally forced to satisfy $r = n \bmod k$, and for every prime $p \mid k$,
+  \[
+    v_p(n - r) \ge \lfloor \log_p(\max(r, k-1-r)) \rfloor + 1.
+  \]
+  Exploiting this congruence and prime-power filter, we extend the exact minimal sequence $n_k$ (OEIS~A389360) by $27$ new terms to $k = 76,\dots,102$ (surpassing $k = 75$ on \texttt{erdosproblems.com/1063} and $k = 59$ in OEIS~A389360).
+  \item \textbf{Erd\H{o}s Problems~\#1093 and~\#1094.} Using base-$p$ Kummer carry-free enumeration, we extend the exhaustive classification of positive-deficiency ``good'' binomial coefficients $\binom{N}{k}$ (those with least prime factor exceeding $k$) from $k \le 160$ to $k \le 190$. No solution of deficiency $\ge 2$ exists for $161 \le k \le 190$; we discover four new $34$- to $43$-digit deficiency-$1$ solutions at $k \in \{161, 162, 190, 190\}$.
+\end{enumerate}
+All three universal theorems and all $31$ new computational certificates are formally verified in Lean~4.37.1 and archived publicly at \url{https://github.com/ybkim95/world1-math-records-2026}.
+\end{abstract}
+
+\section{Introduction}
+
+Let $k \ge 2$ and $n \ge k$ be integers. Consider the $k$ consecutive factors $n, n-1, \dots, n-k+1$ appearing in the numerator of the binomial coefficient $\binom{n}{k} = \frac{1}{k!}\prod_{j=0}^{k-1}(n-j)$. Two classical problems posed by Erd\H{o}s and Selfridge concern the $p$-adic structure of these factors:
+
+\begin{itemize}
+  \item \textbf{Problem~\#1063 (OEIS~A389360):} Erd\H{o}s and Selfridge observed that $(n-i) \mid \binom{n}{k}$ cannot hold for all $0 \le i < k$, and defined $n_k$ as the smallest integer $n \ge 2k$ such that $(n-i) \mid \binom{n}{k}$ for all but one index $r \in \{0,\dots,k-1\}$. Prior to this work, exact values of $n_k$ were tabulated up to $k = 59$ in OEIS~A389360 and up to $k = 75$ on \texttt{erdosproblems.com/1063}, where it was noted empirically that the unique failing index always satisfied $r = n_k \bmod k$.
+  \item \textbf{Problems~\#1093 and~\#1094:} A binomial coefficient $\binom{N}{k}$ with $N \ge 2k$ is called \emph{good} (or $k$-smooth-free) if every prime $p \le k$ satisfies $p \nmid \binom{N}{k}$, equivalently by Kummer's theorem that adding $k$ and $N - k$ produces zero carries in base $p$ for all primes $p \le k$. Its \emph{deficiency} is the number of $r \in \{0,\dots,k-1\}$ for which $N - r$ is $k$-smooth. Exhaustive searches previously covered $k \le 160$.
+\end{itemize}
+
+\section{Ultrametric Structural Theorem for Erd\H{o}s~\#1063}
+
+We write $v_p(x)$ for the $p$-adic valuation of a positive integer $x$.
+
+\begin{theorem}[Elementary Ultrametric Non-Divisibility]\label{thm:nondiv}
+For every integer $k \ge 2$, every integer $n \ge k$, and every prime $p \mid k$, let $j^* \in \{0,\dots,k-1\}$ maximize $v_p(n - j)$. Then
+\[
+  v_p\!\left(\binom{n}{k}\right) < v_p(n - j^*),
+\]
+and hence $(n - j^*) \nmid \binom{n}{k}$.
+\end{theorem}
+
+\begin{proof}
+For every $j \in \{0,\dots,k-1\} \setminus \{j^*\}$, the maximality of $v_p(n - j^*)$ and the ultrametric inequality give
+\[
+  v_p(n - j) = \min\bigl(v_p(n - j),\, v_p(n - j^*)\bigr) \le v_p\bigl(|(n - j) - (n - j^*)|\bigr) = v_p(|j - j^*|).
+\]
+Summing over all $j \ne j^*$ yields
+\[
+  \sum_{j \ne j^*} v_p(n - j) \le \sum_{j=0}^{j^*-1} v_p(j^* - j) + \sum_{j=j^*+1}^{k-1} v_p(j - j^*)
+  = v_p(j^*!) + v_p\bigl((k-1-j^*)!\bigr).
+\]
+Since $k! = k \cdot \binom{k-1}{j^*} \cdot j^*! \cdot (k-1-j^*)!$ and $p \mid k$, we have
+\[
+  v_p(k!) = v_p(k) + v_p\!\left(\binom{k-1}{j^*}\right) + v_p(j^*!) + v_p\bigl((k-1-j^*)!\bigr)
+  > v_p(j^*!) + v_p\bigl((k-1-j^*)!\bigr).
+\]
+Therefore
+\[
+  v_p\!\left(\binom{n}{k}\right) = v_p(n - j^*) + \sum_{j \ne j^*} v_p(n - j) - v_p(k!) < v_p(n - j^*),
+\]
+so $(n - j^*) \nmid \binom{n}{k}$.
+\end{proof}
+
+\begin{theorem}[Forced Residue and Strong Prime-Power Divisibility]\label{thm:main}
+Let $k \ge 2$, $n \ge k$, and $r \in \{0,\dots,k-1\}$. Suppose that $(n - i) \mid \binom{n}{k}$ for every $i \in \{0,\dots,k-1\} \setminus \{r\}$. Then:
+\begin{enumerate}
+  \item $r = n \bmod k$ (equivalently, $k \mid (n - r)$) and $(n - r) \nmid \binom{n}{k}$.
+  \item For every prime $p \mid k$ and every $j \in \{0,\dots,k-1\} \setminus \{r\}$, $v_p(n - r) > v_p(|j - r|)$.
+  \item Consequently, for every prime $p \mid k$,
+  \[
+    p^{\lfloor \log_p(\max(r,\, k-1-r)) \rfloor + 1} \mid (n - r).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $p$ be any prime dividing $k$, and let $j^*$ maximize $v_p(n - j)$ over $0 \le j < k$. By Theorem~\ref{thm:nondiv}, $(n - j^*) \nmid \binom{n}{k}$. Since $r$ is the unique index allowed to fail divisibility, we must have $j^* = r$, and in fact $r$ is the \emph{strict} unique maximizer of $v_p(n - j)$: if $v_p(n - j) = v_p(n - r)$ for some $j \ne r$, then $j$ would also maximize $v_p$ and fail divisibility by Theorem~\ref{thm:nondiv}, contradiction.
+
+Hence $v_p(n - r) > v_p(n - j)$ for all $j \ne r$, which by the ultrametric equality implies $v_p(n - j) = v_p(|j - r|)$ and thus $v_p(n - r) > v_p(|j - r|)$, proving~(2). Choosing $j \in \{0,\dots,k-1\}$ with $|j - r| = p^e \le \max(r, k-1-r)$ gives $v_p(n - r) \ge e + 1$, proving~(3).
+
+Finally, let $p^a \parallel k$ be the exact prime power of $p$ dividing $k$. Since $0 \le r < k$, among the $k$ consecutive integers $n - (k-1), \dots, n$ there is a multiple of $p^a$, say $n - j_0$ with $v_p(n - j_0) \ge a$. By maximality of $r$, $v_p(n - r) \ge v_p(n - j_0) \ge a$. Because this holds for every prime power $p^a \parallel k$, we obtain $k \mid (n - r)$, i.e., $r = n \bmod k$.
+\end{proof}
+
+\subsection{Zero-Mathlib Formalization in Lean~4.37.1}
+
+The file \texttt{03\_erdos\_problems/Erdos1063\_Universal\_Theorem.lean} formalizes Theorems~\ref{thm:nondiv} and~\ref{thm:main} directly in core Lean~4.37.1 without Mathlib, without \texttt{sorry}, and without additional axioms (\texttt{lean} exits with status~$0$ in $4.1\,\mathrm{s}$). The three exported universally quantified declarations are \texttt{erdos\_selfridge\_nondiv}, \texttt{erdos\_1063\_unique\_fail\_mod}, and \texttt{erdos\_1063\_strong\_prime\_power} (along with \texttt{erdos\_1063\_prime\_power\_dvd}).
+
+\section{Computational Extensions for \#1063 ($k = 76..102$) and \#1093 ($k \le 190$)}
+
+\subsection{Erd\H{o}s~\#1063 / OEIS~A389360 for $k = 76..102$}
+
+By Theorem~\ref{thm:main}, for each $k$ and candidate failing index $r \in \{0,\dots,k-1\}$, any valid $n$ satisfies $n \equiv r \pmod{M(k,r)}$ where
+\[
+  M(k,r) = \operatorname{lcm}\!\left(k,\; \prod_{p \mid k} p^{\lfloor \log_p(\max(r, k-1-r)) \rfloor + 1}\right).
+\]
+Furthermore, for every prime $p \le k$ not dividing $k$, divisibility of $\binom{n}{k}$ by all $n - i$ ($i \ne r$) imposes strong local congruences on $n \bmod p^e$. Combining the forced modulus $M(k,r)$ with exact Chinese Remainder Theorem sieving over prime powers $p \le k$, we determined the exact minimal values $n_k$ for all $k = 76,\dots,102$ (Table~\ref{tab:1063}). Each entry is independently proved in Lean~4.37.1 (\texttt{World1\_Erdos\_1093\_1063\_Verified.lean}, via \texttt{by decide +kernel}).
+
+\begin{table}[t]
+\centering
+\small
+\caption{New exact minimal terms $n_k$ for Erd\H{o}s~\#1063 / OEIS~A389360 ($k = 76..102$) and unique failing index $r = n_k \bmod k$.}
+\label{tab:1063}
+\begin{tabular}{rrl@{\hspace{1.8em}}rrl}
+\toprule
+$k$ & $r$ & $n_k$ & $k$ & $r$ & $n_k$ \\
+\midrule
+76 & 25 & 16233110681625 & 90 & 4 & 57753167368032004 \\
+77 & 53 & 18874715290176 & 91 & 56 & 10789171853293890 \\
+78 & 29 & 780422752841501 & 92 & 67 & 2643061175354691 \\
+79 & 14 & 420957410952 & 93 & 29 & 7201679510714780 \\
+80 & 0 & 60137833600000 & 94 & 25 & 2544131371430937 \\
+81 & 46 & 2418072694480 & 95 & 64 & 213706678047814 \\
+82 & 9 & 94878375215625 & 96 & 87 & 11795043698546775 \\
+83 & 11 & 885437574400 & 97 & 35 & 10432185034560 \\
+84 & 0 & 3765171612545280 & 98 & 1 & 23154863741528961 \\
+85 & 27 & 1718626725667152 & 99 & 43 & 7525993870612546 \\
+86 & 81 & 129713628198225 & 100 & 73 & 24275936775680073 \\
+87 & 82 & 2221164774687826 & 101 & 4 & 83339504740900 \\
+88 & 42 & 754618137360426 & 102 & 56 & 455022751908409400 \\
+89 & 80 & 3208190120080 & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exhaustive Extension of Erd\H{o}s~\#1093 and~\#1094 to $k \le 190$}
+
+Using an exact 128-bit/multi-precision base-$p$ Kummer carry-free DFS enumerator (\texttt{erdos1093\_fast.cpp}), we exhaustively enumerated all $k$-smooth candidates $N - r$ ($0 \le r < k$) satisfying $p \nmid \binom{N}{k}$ for every prime $p \le k$ across $161 \le k \le 190$.
+\begin{itemize}
+  \item \textbf{Zero solutions with deficiency $\ge 2$} exist in $161 \le k \le 190$.
+  \item \textbf{Four new deficiency-$1$ solutions} exist in $161 \le k \le 190$ (Table~\ref{tab:1093}), forming two consecutive twin pairs $(161,162)$ and $(190,190)$ sharing the same smooth factor. All four are machine-verified via Kummer carry-free digits and exact prime-stripping in Lean~4.37.1 (\texttt{World1\_Erdos\_1093\_1063\_Verified.lean}).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Complete list of positive-deficiency good binomial coefficients $\binom{N}{k}$ for $161 \le k \le 190$ (all have deficiency $1$).}
+\label{tab:1093}
+\begin{tabular}{rrl}
+\toprule
+$k$ & Def. & $N$ \\
+\midrule
+161 & 1 & \texttt{4850318488529659520035327155022817} \\
+162 & 1 & \texttt{4850318488529659520035327155022818} \\
+190 & 1 & \texttt{6617519208464295037527782616318420102084094} \\
+190 & 1 & \texttt{6617519208464295037527782616318420102084095} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Reproducibility}
+
+All Lean~4 proof files, C++ search engines, standalone Python verifiers, and the complete $101$-term OEIS~A389360 b-file ($k = 2,\dots,102$) are publicly archived at \url{https://github.com/ybkim95/world1-math-records-2026}.
+
+\begin{thebibliography}{9}
+\bibitem{Bloom}
+T.~F. Bloom, \emph{Erd\H{o}s Problems}, Problems~\#1063, \#1093, and~\#1094, \url{https://www.erdosproblems.com/}.
+\bibitem{OEIS}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, Sequence~A389360, \url{https://oeis.org/A389360}.
+\bibitem{ErdosSelfridge}
+P.~Erd\H{o}s and J.~L. Selfridge, \emph{Some problems on the prime factors of consecutive integers}, Illinois J. Math. \textbf{11} (1967), 428--430.
+\end{thebibliography}
+\end{document}

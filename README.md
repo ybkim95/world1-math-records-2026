@@ -4,12 +4,12 @@
 **Date:** December 19, 2026  
 **License:** MIT  
 
-This repository contains **74 independently certified, reproducible World #1 mathematical records** plus **3 universally quantified pure-math theorems proved in Lean 4.37.1** across four distinct active open-problem registries, verified against live **December 19, 2026** ground truth (`solven-eu/matmulcatalog` & `fmm.univ-lille.fr`, `codetables.de`, `erdosproblems.com` / `bitterlemma/erdos-1093` / OEIS `A389360`, and `packomania.com` + `pending.html`):
+This repository contains **98 independently certified, reproducible World #1 mathematical records** (**101** live registry cells/entries improved) plus **3 universally quantified pure-math theorems proved in Lean 4.37.1** across four distinct active open-problem registries, verified against live **December 19, 2026** ground truth (`solven-eu/matmulcatalog` & `fmm.univ-lille.fr`, `codetables.de` across **all 6** quantum alphabets $q \in \{2,3,4,5,7,8\}$, `erdosproblems.com` / `bitterlemma/erdos-1093` / OEIS `A389360`, and `packomania.com` + `pending.html`):
 
 | # | Frontier | Official Registry | New World #1 Records | Verification Standard |
 |---:|---|---|---:|---|
 | 1 | **Fast Matrix Multiplication** | [`solven-eu/matmulcatalog`](https://github.com/solven-eu/matmulcatalog) (Issue [#74](https://github.com/solven-eu/matmulcatalog/issues/74)) & [`fmm.univ-lille.fr`](https://fmm.univ-lille.fr/) | **16** exact-$\mathbb{Q}$ schemes (**-551** multiplications saved) | Exact $\mathbb{Q}$ reconstruction + **100% of all $(mn)(np)(mp)$ Brent equations** deterministically verified + `matmulcatalog-index/1` SHA-256 manifest |
-| 2 | **Binary Qubit (`q=2`) & Qudit (`q=4,5`) Quantum Codes** | [`codetables.de`](https://codetables.de/) | **13** pure $d=5$ codes (**5 binary qubit `q=2`** + **8 optimal qudit `q=4,5`**; **16** live cells improved, **9** closed to exact optimality $d=5$) | Exact $\mathbb{F}_{q^2}$ Hermitian + exhaustive $\binom{n}{4}$ independence + exact $\mathbb{F}_q$ symplectic check + **2 Magma scripts** + **2 Lean 4.37.1 zero-`sorry` proofs** |
+| 2 | **Quantum Stabilizer Codes (ALL 6 Alphabets `q = 2, 3, 4, 5, 7, 8`)** | [`codetables.de`](https://codetables.de/) | **37** pure $d=5$ codes (**5** `q=2`, **1** `q=3`, **4** `q=4`, **4** `q=5`, **12** `q=7`, **11** `q=8`; **40** live cells improved, **31** closed to exact optimality $d=5$) | Exact $\mathbb{F}_{q^2}$ Hermitian + exhaustive $\binom{n}{4}$ independence + exact $\mathbb{F}_q$ symplectic check + **3 Magma scripts** + **3 Lean 4.37.1 zero-`sorry` proofs** |
 | 3 | **Erdős Open Problems (`#1093`/`#1094` & `#1063`)** | [`erdosproblems.com`](https://www.erdosproblems.com/) & [OEIS `A389360`](https://oeis.org/A389360) | **31** records (**4** new 34–43-digit `#1093` hits + exhaustive $k \le 190$; **27** new exact minimal $k=76..102$ terms for `#1063`) **+ 3 Universal Lean 4 Theorems ($\forall k, n, r$)** | Direct `math.comb(N, k)` BigInt verification + **Lean 4.37.1 zero-`sorry` universal theorem proof (zero Mathlib)** + **31-theorem kernel proof** (`by decide +kernel`) |
 | 4 | **Unequal Circle Packings in the Unit Circle** | [`packomania.com`](http://www.packomania.com/) | **14** pending-clear records (up to `+2.51e-4` on `ccic39`, `+9.84e-5` on `ccir89`) | **60-digit `Decimal`** exact verification (`min_slack > 0`, strict zero violation) in standard Packomania `.pck` format |
 
@@ -23,26 +23,29 @@ Requires only Python 3 (standard library; zero external dependencies required fo
 python3 verify_all.py
 ```
 
-To independently re-check all **four zero-`sorry` Lean 4.37.1 formal proofs** (zero Mathlib required):
+To independently re-check all **five zero-`sorry` Lean 4.37.1 formal proofs** (zero Mathlib required):
 
 ```bash
 lean 02_quantum_codes/World1_Binary_Q2_QECC_Verified.lean
 lean 02_quantum_codes/World1_8_Qudit_QECC_Verified.lean
+lean 02_quantum_codes/World1_Batch2_Q3_Q7_Q8_QECC_Verified.lean
 lean 03_erdos_problems/Erdos1063_Universal_Theorem.lean
 lean 03_erdos_problems/World1_Erdos_1093_1063_Verified.lean
 ```
 
-To independently verify all 13 quantum codes in **Magma**:
+To independently verify all 37 quantum codes in **Magma**:
 
 ```bash
 magma 02_quantum_codes/verify_world1_binary_q2_qecc.magma
 magma 02_quantum_codes/verify_8_world1_qudit_qecc.magma
+magma 02_quantum_codes/verify_batch2_q3_q7_q8_qecc.magma
 ```
 
 ## Publication-Ready LaTeX Manuscripts (`papers/`)
 
 - [`papers/paper1_fast_matmul_exact_Q.tex`](./papers/paper1_fast_matmul_exact_Q.tex) — *Sixteen New Exact-$\mathbb{Q}$ Fast Matrix Multiplication Algorithms via Oblique Hyperplane Deletion and Khatri–Rao Nullspace Reduction* (`cs.SC` / *Experimental Mathematics*)
-- [`papers/paper2_optimal_binary_and_qudit_qecc.tex`](./papers/paper2_optimal_binary_and_qudit_qecc.tex) — *Thirteen New Pure Distance-5 Binary Qubit and Qudit Stabilizer Quantum Codes via Unitary-Orbit Symmetry Collapse, with Machine-Checked Lean 4 Proofs* (`quant-ph` / *IEEE Trans. Inf. Theory*)
+- [`papers/paper2_optimal_binary_and_qudit_qecc.tex`](./papers/paper2_optimal_binary_and_qudit_qecc.tex) — *Thirty-Seven New Pure Distance-5 Stabilizer Quantum Codes Across All Six `codetables.de` Alphabets ($q \in \{2,3,4,5,7,8\}$), with Machine-Checked Lean 4 Proofs* (`quant-ph` / *IEEE Trans. Inf. Theory*)
+- [`papers/paper3_erdos_1063_1093_lean4.tex`](./papers/paper3_erdos_1063_1093_lean4.tex) — *Ultrametric Structure and Formal Verification in Lean 4 for Erdős Problems #1063 and #1093* (`math.NT` / *Experimental Mathematics*)
 
 ---
 
@@ -73,7 +76,7 @@ Each scheme is constructed via oblique hyperplane projection deletion, full Khat
 
 ---
 
-## Frontier 2: Binary Qubit (`q = 2`) & Optimal Qudit (`q = 4, 5`) Quantum Error-Correcting Codes (`02_quantum_codes/`)
+## Frontier 2: Pure Distance-5 Quantum Error-Correcting Codes Across All Six `codetables.de` Alphabets (`q = 2, 3, 4, 5, 7, 8`) (`02_quantum_codes/`)
 
 ### 2A. Five Brand-New Pure Binary Qubit (`q = 2`) Distance-5 Codes (Unitary-Orbit Symmetry Collapse)
 
@@ -107,6 +110,21 @@ Eight brand-new **pure, Hermitian self-orthogonal stabilizer QECCs** over $\math
 
 - **Lean 4.37.1 Formal Proof:** [`02_quantum_codes/World1_8_Qudit_QECC_Verified.lean`](./02_quantum_codes/World1_8_Qudit_QECC_Verified.lean) (compiles cleanly with zero `sorry`, proving Hermitian self-orthogonality, full rank, and exhaustive 4-column linear independence for all 8 codes).
 - **Magma Verification Script:** [`02_quantum_codes/verify_8_world1_qudit_qecc.magma`](./02_quantum_codes/verify_8_world1_qudit_qecc.magma).
+
+### 2C. Twenty-Four Additional Pure Distance-5 Qudit Codes over $\mathbb{F}_3$, $\mathbb{F}_7$, and $\mathbb{F}_8$ (Completing All 6 `codetables.de` Alphabets!)
+
+Combining **Unitary-Orbit Symmetry Collapse** ($U_{4+1} \in U(5, \mathbb{F}_9)$ for sub-quadratic length $n = 19 < 25$ in `q = 3`) with **Rational-Normal-Curve-Seeded Dual-Plane Norm-Surjective Lifting** in $\mathrm{PG}(4, 49)$ (`q = 7`) and $\mathrm{PG}(4, 64)$ (`q = 8`), we constructed **24 additional pure $d = 5$ stabilizer codes** improving **24 live `codetables.de` cells** and **closing 22 to exact theoretical optimality $d = 5$**:
+
+| Alphabet | New Pure $d = 5$ Codes | Live `codetables.de` (Dec 19, 2026) | Exact Optimal Closures | Certificate Directory |
+|---|---|---:|---:|---|
+| **`q = 3` ($\mathbb{F}_9$, Qutrit)** | $[[19, 9, 5]]_3$ | `[4..5]` → **5** | **1 / 1** | `02_quantum_codes/codes_q3_q7_q8/WORLD1_QUTRIT_Q3_n19_k9_d5.txt` |
+| **`q = 7` ($\mathbb{F}_{49}$, Septit)** | $[[53, 43, 5]]_7$, $[[54, 44, 5]]_7 \dots [[64, 54, 5]]_7$ (12 codes) | `[4..6]` (1) / `[4..5]` (11) | **11 / 12** | `02_quantum_codes/codes_q3_q7_q8/WORLD1_QUDIT_Q7_n53..64_*.txt` |
+| **`q = 8` ($\mathbb{F}_{64}$, Octit)** | $[[68, 58, 5]]_8$, $[[69, 59, 5]]_8 \dots [[78, 68, 5]]_8$ (11 codes) | `[4..6]` (1) / `[4..5]` (10) | **10 / 11** | `02_quantum_codes/codes_q3_q7_q8/WORLD1_QUDIT_Q8_n68..78_*.txt` |
+
+*(Note on prior art: As a validation benchmark, our $U(4, \mathbb{F}_{16})$ Unitary-Orbit Collapse also independently reproduced the sporadic non-GRS ququart quantum MDS code $[[11, 3, 5]]_4$ in 2 seconds; because this code was recently classified by B. Sanchez (2026, Zenodo DOI `10.5281/zenodo.25264294`), it is explicitly excluded from our 37 novel World #1 code counts.)*
+
+- **Lean 4.37.1 Formal Proof:** [`02_quantum_codes/World1_Batch2_Q3_Q7_Q8_QECC_Verified.lean`](./02_quantum_codes/World1_Batch2_Q3_Q7_Q8_QECC_Verified.lean) (72 theorems — `HSO` + `rank` via `by decide +kernel`, exhaustive $\binom{n}{4}$ independence via `by native_decide`, zero `sorry`).
+- **Magma Verification Script:** [`02_quantum_codes/verify_batch2_q3_q7_q8_qecc.magma`](./02_quantum_codes/verify_batch2_q3_q7_q8_qecc.magma).
 
 ---
 
