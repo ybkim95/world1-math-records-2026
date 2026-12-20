@@ -4,13 +4,13 @@
 **Date:** December 19, 2026  
 **License:** MIT  
 
-This repository contains **67 independently certified, reproducible World #1 mathematical records** across four distinct active open-problem registries, verified against live **December 19, 2026** ground truth (`solven-eu/matmulcatalog` & `fmm.univ-lille.fr`, `codetables.de`, `erdosproblems.com` / `bitterlemma/erdos-1093` / OEIS `A389360`, and `packomania.com` + `pending.html`):
+This repository contains **74 independently certified, reproducible World #1 mathematical records** plus **3 universally quantified pure-math theorems proved in Lean 4.37.1** across four distinct active open-problem registries, verified against live **December 19, 2026** ground truth (`solven-eu/matmulcatalog` & `fmm.univ-lille.fr`, `codetables.de`, `erdosproblems.com` / `bitterlemma/erdos-1093` / OEIS `A389360`, and `packomania.com` + `pending.html`):
 
 | # | Frontier | Official Registry | New World #1 Records | Verification Standard |
 |---:|---|---|---:|---|
-| 1 | **Fast Matrix Multiplication** | [`solven-eu/matmulcatalog`](https://github.com/solven-eu/matmulcatalog) & [`fmm.univ-lille.fr`](https://fmm.univ-lille.fr/) | **16** exact-$\mathbb{Q}$ schemes (**-551** multiplications saved) | Exact $\mathbb{Q}$ reconstruction + **100% of all $(mn)(np)(mp)$ Brent equations** deterministically verified + `matmulcatalog-index/1` SHA-256 manifest |
-| 2 | **Optimal Qudit Quantum Error-Correcting Codes** | [`codetables.de`](https://codetables.de/) | **8** optimal pure codes (**10** live cells improved; 8 closed to exact optimality $d=5$) | Exact $\mathbb{F}_{q^2}$ Hermitian self-orthogonality + exhaustive $\binom{n}{4}$ independence + exact $\mathbb{F}_q$ symplectic check + **Magma** script + **Lean 4.37.1** zero-`sorry` kernel proof |
-| 3 | **Erdős Open Problems (`#1093`/`#1094` & `#1063`)** | [`erdosproblems.com`](https://www.erdosproblems.com/) & [OEIS `A389360`](https://oeis.org/A389360) | **29** records (**4** new 34–43-digit `#1093` hits + exhaustive $k \le 190$; **25** new exact minimal $k=76..100$ terms for `#1063`) | Direct `math.comb(N, k)` BigInt verification + **Lean 4.37.1** zero-`sorry` kernel proof (`by decide +kernel`) on all 29 theorems |
+| 1 | **Fast Matrix Multiplication** | [`solven-eu/matmulcatalog`](https://github.com/solven-eu/matmulcatalog) (Issue [#74](https://github.com/solven-eu/matmulcatalog/issues/74)) & [`fmm.univ-lille.fr`](https://fmm.univ-lille.fr/) | **16** exact-$\mathbb{Q}$ schemes (**-551** multiplications saved) | Exact $\mathbb{Q}$ reconstruction + **100% of all $(mn)(np)(mp)$ Brent equations** deterministically verified + `matmulcatalog-index/1` SHA-256 manifest |
+| 2 | **Binary Qubit (`q=2`) & Qudit (`q=4,5`) Quantum Codes** | [`codetables.de`](https://codetables.de/) | **13** pure $d=5$ codes (**5 binary qubit `q=2`** + **8 optimal qudit `q=4,5`**; **16** live cells improved, **9** closed to exact optimality $d=5$) | Exact $\mathbb{F}_{q^2}$ Hermitian + exhaustive $\binom{n}{4}$ independence + exact $\mathbb{F}_q$ symplectic check + **2 Magma scripts** + **2 Lean 4.37.1 zero-`sorry` proofs** |
+| 3 | **Erdős Open Problems (`#1093`/`#1094` & `#1063`)** | [`erdosproblems.com`](https://www.erdosproblems.com/) & [OEIS `A389360`](https://oeis.org/A389360) | **31** records (**4** new 34–43-digit `#1093` hits + exhaustive $k \le 190$; **27** new exact minimal $k=76..102$ terms for `#1063`) **+ 3 Universal Lean 4 Theorems ($\forall k, n, r$)** | Direct `math.comb(N, k)` BigInt verification + **Lean 4.37.1 zero-`sorry` universal theorem proof (zero Mathlib)** + **31-theorem kernel proof** (`by decide +kernel`) |
 | 4 | **Unequal Circle Packings in the Unit Circle** | [`packomania.com`](http://www.packomania.com/) | **14** pending-clear records (up to `+2.51e-4` on `ccic39`, `+9.84e-5` on `ccir89`) | **60-digit `Decimal`** exact verification (`min_slack > 0`, strict zero violation) in standard Packomania `.pck` format |
 
 ---
@@ -23,18 +23,26 @@ Requires only Python 3 (standard library; zero external dependencies required fo
 python3 verify_all.py
 ```
 
-To independently re-check both **zero-`sorry` Lean 4.37.1 kernel proofs**:
+To independently re-check all **four zero-`sorry` Lean 4.37.1 formal proofs** (zero Mathlib required):
 
 ```bash
+lean 02_quantum_codes/World1_Binary_Q2_QECC_Verified.lean
 lean 02_quantum_codes/World1_8_Qudit_QECC_Verified.lean
+lean 03_erdos_problems/Erdos1063_Universal_Theorem.lean
 lean 03_erdos_problems/World1_Erdos_1093_1063_Verified.lean
 ```
 
-To independently verify all 8 optimal qudit quantum codes in **Magma**:
+To independently verify all 13 quantum codes in **Magma**:
 
 ```bash
+magma 02_quantum_codes/verify_world1_binary_q2_qecc.magma
 magma 02_quantum_codes/verify_8_world1_qudit_qecc.magma
 ```
+
+## Publication-Ready LaTeX Manuscripts (`papers/`)
+
+- [`papers/paper1_fast_matmul_exact_Q.tex`](./papers/paper1_fast_matmul_exact_Q.tex) — *Sixteen New Exact-$\mathbb{Q}$ Fast Matrix Multiplication Algorithms via Oblique Hyperplane Deletion and Khatri–Rao Nullspace Reduction* (`cs.SC` / *Experimental Mathematics*)
+- [`papers/paper2_optimal_binary_and_qudit_qecc.tex`](./papers/paper2_optimal_binary_and_qudit_qecc.tex) — *Thirteen New Pure Distance-5 Binary Qubit and Qudit Stabilizer Quantum Codes via Unitary-Orbit Symmetry Collapse, with Machine-Checked Lean 4 Proofs* (`quant-ph` / *IEEE Trans. Inf. Theory*)
 
 ---
 
@@ -65,9 +73,26 @@ Each scheme is constructed via oblique hyperplane projection deletion, full Khat
 
 ---
 
-## Frontier 2: Optimal Qudit Quantum Error-Correcting Codes (`02_quantum_codes/`)
+## Frontier 2: Binary Qubit (`q = 2`) & Optimal Qudit (`q = 4, 5`) Quantum Error-Correcting Codes (`02_quantum_codes/`)
 
-Eight brand-new **pure, Hermitian self-orthogonal stabilizer QECCs** over $\mathbb{F}_4$ ($\mathbb{F}_{16}$) and $\mathbb{F}_5$ ($\mathbb{F}_{25}$) that strictly surpass the live December 19, 2026 lower bounds on [`codetables.de`](https://codetables.de/) and **match the exact theoretical upper bound $d = 5$**, closing **8 open cells to exact optimality** (and improving **2 additional cells** `[[27,16,5]]_4`, `[[29,18,5]]_4` via subcode propagation — **10 live `codetables.de` cells improved**).
+### 2A. Five Brand-New Pure Binary Qubit (`q = 2`) Distance-5 Codes (Unitary-Orbit Symmetry Collapse)
+
+Discovered by partitioning $\mathrm{PG}(m-1, 4)$ under unitary monomial automorphisms $U \in U(m, \mathbb{F}_4)$, collapsing the $m^2$ binary Hermitian self-orthogonality constraints ($49 \to 7$ bits for $m=7$, $64 \to 8$ bits for $m=8$) — improving **6 live binary qubit (`q = 2`) `codetables.de` cells** (including closing `[[32, 18, 5]]_2` to exact optimality and propagating `[[33, 18, 5]]_2`):
+
+| Binary Qubit Code | Live `codetables.de` (Dec 19, 2026) | **New Lower Bound** | Exhaustive $\binom{n}{4}$ 4-Tuples Checked | Certificate File |
+|---|---:|---:|---:|---|
+| $[[23, 9, 5]]_2$ | `[4..6]` | **5** (`[5..6]`) | 8,855 | `02_quantum_codes/codes_binary_q2/WORLD1_BINARY_Q2_n23_k9_d5.txt` |
+| $[[32, 18, 5]]_2$ | `[4..5]` | **5 (Exact Optimal)** (+$[[33,18,5]]_2$) | 35,960 | `02_quantum_codes/codes_binary_q2/WORLD1_BINARY_Q2_n32_k18_d5.txt` |
+| $[[39, 23, 5]]_2$ | `[4..6]` | **5** (`[5..6]`) | 82,251 | `02_quantum_codes/codes_binary_q2/WORLD1_BINARY_Q2_n39_k23_d5.txt` |
+| $[[49, 33, 5]]_2$ | `[4..6]` | **5** (`[5..6]`) | 211,876 | `02_quantum_codes/codes_binary_q2/WORLD1_BINARY_Q2_n49_k33_d5.txt` |
+| $[[53, 37, 5]]_2$ | `[4..6]` | **5** (`[5..6]`) | 292,825 | `02_quantum_codes/codes_binary_q2/WORLD1_BINARY_Q2_n53_k37_d5.txt` |
+
+- **Lean 4.37.1 Proof:** [`02_quantum_codes/World1_Binary_Q2_QECC_Verified.lean`](./02_quantum_codes/World1_Binary_Q2_QECC_Verified.lean) (zero `sorry`).
+- **Magma Verification Script:** [`02_quantum_codes/verify_world1_binary_q2_qecc.magma`](./02_quantum_codes/verify_world1_binary_q2_qecc.magma).
+
+### 2B. Eight Optimal Pure Qudit Codes over $\mathbb{F}_4$ and $\mathbb{F}_5$
+
+Eight brand-new **pure, Hermitian self-orthogonal stabilizer QECCs** over $\mathbb{F}_4$ ($\mathbb{F}_{16}$) and $\mathbb{F}_5$ ($\mathbb{F}_{25}$) that strictly surpass the live December 19, 2026 lower bounds on [`codetables.de`](https://codetables.de/) and **match the exact theoretical upper bound $d = 5$**, closing **8 open cells to exact optimality** (and improving **2 additional cells** `[[27,16,5]]_4`, `[[29,18,5]]_4` via subcode propagation — **10 live qudit cells improved**).
 
 | Code Parameters | Live `codetables.de` Bounds (Dec 19, 2026) | **New Optimal Code** | Exhaustive $\binom{n}{4}$ 4-Tuples Checked | Certificate File |
 |---|---:|---:|---:|---|
@@ -103,28 +128,32 @@ Using an exact 256-bit Meet-in-the-Middle + Kummer Digit-Prefix Cap enumerator (
 
 *(Notice the consecutive-$(k, N)$ twin pair at $k = 161, 162$ and the consecutive-$N$ twin pair at $k = 190$, sharing the same $k$-smooth core $N - r$!)*
 
-### 3B. Erdős–Selfridge Problem `#1063` / OEIS `A389360` (25 Brand-New Exact Minimal Terms $k = 76..100$)
+### 3B. Erdős–Selfridge Problem `#1063` / OEIS `A389360` (3 Universal Lean 4 Theorems + 27 New Exact Minimal Terms $k = 76..102$)
 
-Using an exact Prime-Valuation CRT branch-and-bound solver ([`erdos1063_world1.cpp`](./03_erdos_problems/erdos1063_world1.cpp)), we reproduced the live `erdosproblems.com/1063` boundary (`k = 73, 74, 75`) digit-for-digit and exhaustively proved **25 brand-new exact minimal terms $n_k$ for $k = 76..100$** (+25 terms past live `erdosproblems.com/1063` record $k = 75$, +41 terms past OEIS `A389360` limit $k = 59$):
+1. **Universal Machine-Checked Number-Theoretic Theorems ([`Erdos1063_Universal_Theorem.lean`](./03_erdos_problems/Erdos1063_Universal_Theorem.lean), zero `sorry`, zero Mathlib):**
+   - **Theorem 1 (`erdos_selfridge_nondiv`):** Elementary ultrametric proof that for all $k \ge 2$ and $n \ge k$, at least one $n - i$ ($0 \le i < k$) fails to divide $\binom{n}{k}$.
+   - **Theorem 2 (`erdos_1063_unique_fail_mod`):** Unconditional proof that for **every** $k \ge 2$, $n \ge k$, and $r < k$, whenever $(n - i) \mid \binom{n}{k}$ for all $i \ne r$, **necessarily $r = n \bmod k$** (i.e., $k \mid (n - r)$) — completely proving the pattern empirically noted for $k \le 75$.
+   - **Theorem 3 (`erdos_1063_strong_prime_power` / `erdos_1063_prime_power_dvd`):** Under the same hypotheses, for every prime $p \mid k$, $p^{\lfloor \log_p(\max(r, k-1-r)) \rfloor + 1} \mid (n - r)$.
+2. **27 Brand-New Exact Minimal Terms $k = 76..102$** (+27 past live `erdosproblems.com/1063` record $k = 75$, +43 past OEIS `A389360` limit $k = 59$; complete verified 101-term OEIS b-file in [`b389360_k2_to_k102.txt`](./03_erdos_problems/b389360_k2_to_k102.txt)):
 
 | $k$ | Exact Minimal $n_k$ | Failing Index ($= n_k \bmod k$) | $k$ | Exact Minimal $n_k$ | Failing Index ($= n_k \bmod k$) |
 |---:|---:|---:|---:|---:|---:|
-| 76 | `16233110681625` | 25 | 89 | `3208190120080` | 80 |
-| 77 | `18874715290176` | 53 | 90 | `57753167368032004` | 4 |
-| 78 | `780422752841501` | 29 | 91 | `10789171853293890` | 56 |
-| 79 | `420957410952` | 14 | 92 | `2643061175354691` | 67 |
-| 80 | `60137833600000` | 0 | 93 | `7201679510714780` | 29 |
-| 81 | `2418072694480` | 46 | 94 | `2544131371430937` | 25 |
-| 82 | `94878375215625` | 9 | 95 | `213706678047814` | 64 |
-| 83 | `885437574400` | 11 | 96 | `11795043698546775` | 87 |
-| 84 | `3765171612545280` | 0 | 97 | `10432185034560` | 35 |
-| 85 | `1718626725667152` | 27 | 98 | `23154863741528961` | 1 |
-| 86 | `129713628198225` | 81 | 99 | `7525993870612546` | 43 |
-| 87 | `2221164774687826` | 82 | 100 | `24275936775680073` | 73 |
-| 88 | `754618137360426` | 42 | | | |
+| 76 | `16233110681625` | 25 | 90 | `57753167368032004` | 4 |
+| 77 | `18874715290176` | 53 | 91 | `10789171853293890` | 56 |
+| 78 | `780422752841501` | 29 | 92 | `2643061175354691` | 67 |
+| 79 | `420957410952` | 14 | 93 | `7201679510714780` | 29 |
+| 80 | `60137833600000` | 0 | 94 | `2544131371430937` | 25 |
+| 81 | `2418072694480` | 46 | 95 | `213706678047814` | 64 |
+| 82 | `94878375215625` | 9 | 96 | `11795043698546775` | 87 |
+| 83 | `885437574400` | 11 | 97 | `10432185034560` | 35 |
+| 84 | `3765171612545280` | 0 | 98 | `23154863741528961` | 1 |
+| 85 | `1718626725667152` | 27 | 99 | `7525993870612546` | 43 |
+| 86 | `129713628198225` | 81 | 100 | `24275936775680073` | 73 |
+| 87 | `2221164774687826` | 82 | **101** | **`83339504740900`** | **4** |
+| 88 | `754618137360426` | 42 | **102** | **`455022751908409400`** | **56** |
+| 89 | `3208190120080` | 80 | | | |
 
-- **Empirical Structural Finding:** Even across an unrestricted search over all $0 \le r < k$, **every single exact minimal term $k = 76..100$** attains its unique failing divisor at $i = n_k \bmod k$ (extending the observation previously noted for $k \le 75$).
-- **Lean 4.37.1 Formal Proof:** [`03_erdos_problems/World1_Erdos_1093_1063_Verified.lean`](./03_erdos_problems/World1_Erdos_1093_1063_Verified.lean) (all 29 theorems proved `by decide +kernel`, zero `sorry`).
+- **Lean 4.37.1 Instance Kernel Proof:** [`03_erdos_problems/World1_Erdos_1093_1063_Verified.lean`](./03_erdos_problems/World1_Erdos_1093_1063_Verified.lean) (all 31 theorems proved `by decide +kernel`, zero `sorry`).
 
 ---
 

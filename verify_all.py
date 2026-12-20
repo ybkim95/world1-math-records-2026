@@ -147,17 +147,92 @@ def verify_packomania():
         print(f"  [PASS] {cat}{N:<3d}: new={r_val:.15f} > live={live_r:.12f} (+{float(r_val-live_r):.3e}) | min_slack=+{float(min(sb,sp)):.2e} OK!")
     print(f"  => ALL {len(recs)} LIVE PACKOMANIA WORLD #1 RECORDS VERIFIED AT 60-DIGIT PRECISION!")
 
+def verify_binary_q2():
+    print("\n=== [FRONTIER 2A] BINARY QUBIT (q=2) PURE DISTANCE-5 QUANTUM CODES (codetables.de) ===")
+    MUL4 = [[0,0,0,0],[0,1,2,3],[0,2,3,1],[0,3,1,2]]
+    CONJ4 = [0,1,3,2]
+    INV4 = [0,1,3,2]
+    def gf4_rank(mat):
+        R, C = len(mat), len(mat[0])
+        A = [row[:] for row in mat]
+        rk = 0
+        for c in range(C):
+            if rk == R: break
+            piv = next((r for r in range(rk, R) if A[r][c] != 0), -1)
+            if piv == -1: continue
+            A[rk], A[piv] = A[piv], A[rk]
+            inv = INV4[A[rk][c]]
+            A[rk] = [MUL4[x][inv] for x in A[rk]]
+            for r in range(R):
+                if r != rk and A[r][c] != 0:
+                    f = A[r][c]
+                    A[r] = [A[r][j] ^ MUL4[f][A[rk][j]] for j in range(C)]
+            rk += 1
+        return rk
+    files = sorted(glob.glob(os.path.join(ROOT, "02_quantum_codes", "codes_binary_q2", "WORLD1_BINARY_Q2_*.txt")))
+    assert len(files) >= 5, f"Expected >=5 binary q=2 codes, found {len(files)}"
+    for fp in files:
+        rows, meta = [], {}
+        with open(fp) as f:
+            for line in f:
+                line = line.strip()
+                if not line or line.startswith("#"): continue
+                if "=" in line:
+                    for tok in line.split():
+                        kk, vv = tok.split("="); meta[kk] = int(vv)
+                else:
+                    rows.append([int(x) for x in line.split()])
+        n, k, d, m = meta["n"], meta["k"], meta["d"], meta["m"]
+        for a in range(m):
+            for b in range(m):
+                s = 0
+                for j in range(n): s ^= MUL4[rows[a][j]][CONJ4[rows[b][j]]]
+                assert s == 0
+        assert gf4_rank(rows) == m
+        # GF(2) symplectic check
+        S = []
+        for a in range(m):
+            for mult in (1, 2):
+                S.append(([MUL4[mult][rows[a][j]] & 1 for j in range(n)],
+                          [(MUL4[mult][rows[a][j]] >> 1) & 1 for j in range(n)]))
+        for r1 in range(2*m):
+            for r2 in range(2*m):
+                assert (sum((S[r1][0][j] & S[r2][1][j]) ^ (S[r1][1][j] & S[r2][0][j]) for j in range(n)) & 1) == 0
+        # Exhaustive C(n,4) linear independence
+        cols = [sum(rows[r][j] << (2*r) for r in range(m)) for j in range(n)]
+        def sc(v, s):
+            if s == 1: return v
+            out = 0
+            for r in range(m): out |= MUL4[s][(v >> (2*r)) & 3] << (2*r)
+            return out
+        c1, c2, c3 = cols, [sc(v,2) for v in cols], [sc(v,3) for v in cols]
+        cset = set()
+        for v in cols:
+            assert v != 0 and v not in cset
+            cset.add(v); cset.add(sc(v,2)); cset.add(sc(v,3))
+        for i in range(n):
+            vi = c1[i]
+            for j in range(i+1, n):
+                p1, p2, p3 = vi ^ c1[j], vi ^ c2[j], vi ^ c3[j]
+                assert p1 not in cset and p2 not in cset and p3 not in cset
+                for l in range(j+1, n):
+                    vl1, vl2, vl3 = c1[l], c2[l], c3[l]
+                    for p in (p1, p2, p3):
+                        assert (p ^ vl1) not in cset and (p ^ vl2) not in cset and (p ^ vl3) not in cset
+        print(f"  [PASS] [[{n:2d}, {k:2d}, 5]]_2 (pure binary qubit) | H*H^dag=0, rank={m}, {2*m}x{2*n} GF(2) symplectic=0, ALL C({n},4) indep!")
+    print(f"  => ALL {len(files)} WORLD #1 BINARY QUBIT (q=2) QUANTUM CODES VERIFIED!")
+
 if __name__ == "__main__":
     verify_fmm()
-    # Run standalone QECC check (embedded in 02_quantum_codes)
-    print("\n=== [FRONTIER 2] OPTIMAL QUDIT QUANTUM CODES (codetables.de) ===")
+    verify_binary_q2()
+    # Run standalone qudit QECC check (embedded in 02_quantum_codes)
+    print("\n=== [FRONTIER 2B] OPTIMAL QUDIT QUANTUM CODES (codetables.de) ===")
     import subprocess
     qecc_dir = os.path.join(ROOT, "02_quantum_codes")
-    # Note: verify_and_lean_prove_qecc.py expects hits_qecc/ or codes/ -> we'll verify directly via clean script
     rc = subprocess.run([sys.executable, os.path.join(qecc_dir, "verify_8_qecc_standalone.py")]).returncode
     assert rc == 0, "QECC verification failed!"
     verify_erdos()
     verify_packomania()
     print("\n======================================================================")
-    print("ALL 4 WORLD #1 FRONTIERS PASSED 100% INDEPENDENT EXACT VERIFICATION!!")
+    print("ALL 4 WORLD #1 FRONTIERS (74 RECORDS) PASSED 100% INDEPENDENT VERIFICATION!!")
     print("======================================================================")

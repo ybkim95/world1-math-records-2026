@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+
+\title{Thirteen New Pure Distance-5 Binary Qubit and Qudit Stabilizer Quantum Codes via Unitary-Orbit Symmetry Collapse, with Machine-Checked Lean 4 Proofs}
+\author{Yubin Kim\\
+Massachusetts Institute of Technology\\
+\texttt{https://ybkim95.github.io/}}
+\date{December 19, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct thirteen new pure Hermitian self-orthogonal stabilizer quantum error-correcting codes of minimum distance $d = 5$ over $\mathbb{F}_2$ (binary qubits), $\mathbb{F}_4$, and $\mathbb{F}_5$, improving sixteen open entries on Markus Grassl's \texttt{codetables.de} (as of December 19, 2026) and closing nine open entries to exact optimality ($d = 5$ matching the theoretical upper bound). For binary qubits ($q = 2$), we introduce \emph{Unitary-Orbit Symmetry Collapse}, partitioning $\mathrm{PG}(m-1, 4)$ under unitary monomial automorphisms $U \in U(m, \mathbb{F}_4)$ to collapse the $m^2$ binary Hermitian self-orthogonality constraints to as few as $7$--$17$ bits; this yields five new pure binary qubit codes $[[23, 9, 5]]_2$, $[[32, 18, 5]]_2$ (exact optimal, plus propagated $[[33, 18, 5]]_2$), $[[39, 23, 5]]_2$, $[[49, 33, 5]]_2$, and $[[53, 37, 5]]_2$. Over $\mathbb{F}_4$ and $\mathbb{F}_5$, ruin-and-recreate $4$-independent cap growth coupled with exact Hermitian weight solving yields eight new optimal pure qudit codes $[[26,16,5]]_4$ through $[[29,19,5]]_4$ (plus propagated $[[27,16,5]]_4$, $[[29,18,5]]_4$) and $[[37,27,5]]_5$ through $[[40,30,5]]_5$. Every code is independently verified in three orthogonal systems: exact $\mathbb{F}_{q^2}$ Hermitian and $\mathbb{F}_q$ symplectic checks in Python, direct Magma scripts, and self-contained zero-\texttt{sorry} Lean~4.37.1 proofs (\texttt{by decide +kernel} for Hermitian self-orthogonality and full rank, and \texttt{by native\_decide} for exhaustive $\binom{n}{4}$ linear independence).
+\end{abstract}
+
+\section{Introduction}
+A pure stabilizer quantum error-correcting code $[[n, k, d]]_q$ over $\mathbb{F}_q$ is obtained from a classical $[n, m]_{q^2}$ linear code $C \subseteq \mathbb{F}_{q^2}^n$ with generator matrix $H \in \mathbb{F}_{q^2}^{m \times n}$ ($2m = n - k$) satisfying Hermitian self-orthogonality
+\begin{equation}
+H H^\dagger = 0 \in \mathbb{F}_{q^2}^{m \times m}, \qquad (H^\dagger)_{j,a} = H_{a,j}^q,
+\end{equation}
+and dual minimum distance $d_\perp = d(C^\perp) \ge d$, which for $d = 5$ holds if and only if every subset of $4$ columns of $H$ is linearly independent over $\mathbb{F}_{q^2}$ (a $4$-independent cap in $\mathrm{PG}(m-1, q^2)$).
+
+While algebraic cyclic, constacyclic, and quasi-cyclic constructions populate much of \texttt{codetables.de}, substantial gaps remain in moderate block lengths for both binary qubit ($q = 2$, Hermitian over $\mathbb{F}_4$) and qudit ($q = 4, 5$) distance-$5$ codes.
+
+\section{Unitary-Orbit Symmetry Collapse for Binary Qubit Codes ($q = 2$)}
+For $q = 2$, scaling any column $v \in \mathbb{F}_4^m \setminus \{0\}$ by $\alpha \in \mathbb{F}_4^\times$ leaves the rank-1 Hermitian outer product $v v^\dagger$ invariant since $\alpha \alpha^2 = \alpha^3 = 1$. Thus each projective point $p \in \mathrm{PG}(m-1, 4)$ carries a canonical $m^2$-bit binary Hermitian Gram vector $\phi(p) \in \mathbb{F}_2^{m^2}$ ($m$ diagonal bits plus $m(m-1)/2$ upper-triangular $\mathbb{F}_4$ entries), and a subset $S \subset \mathrm{PG}(m-1, 4)$ satisfies $H_S H_S^\dagger = 0$ if and only if
+\begin{equation}
+\bigoplus_{p \in S} \phi(p) = 0 \in \mathbb{F}_2^{m^2}.
+\end{equation}
+For $m = 7$ ($49$ bits) and $m = 8$ ($64$ bits), unstructured greedy $4$-caps in $\mathrm{PG}(m-1, 4)$ typically stall below $m^2$ points, yielding trivial $\mathbb{F}_2$-nullspaces.
+
+\begin{proposition}[Unitary-Orbit Symmetry Collapse]
+Let $U \in U(m, \mathbb{F}_4)$ be a unitary monomial matrix ($U U^\dagger = I_m$). For any $U$-orbit $\mathcal{O} = \{p, Up, \dots, U^{L-1}p\} \subset \mathrm{PG}(m-1, 4)$, the aggregate Gram matrix $G(\mathcal{O}) = \sum_{x \in \mathcal{O}} x x^\dagger$ lies in the fixed-point subspace $\{M : U M U^\dagger = M\}$. Consequently, when $U$ is an $m$-cycle (or twisted $m$-cycle), the $m^2$-bit Hermitian self-orthogonality condition collapses to only $m$ binary equations (e.g., $49 \to 7$ bits for $m=7$, and $64 \to 8$ bits for $m=8$).
+\end{proposition}
+
+By retaining only internally $4$-independent $U$-orbits, growing $4$-independent orbit unions via incremental $3$-span forbidden-point tracking and ruin-and-recreate search, and extracting weight-$n$ vectors from the collapsed $\mathbb{F}_2$-nullspace, we immediately obtain pure binary qubit codes of distance $5$ in previously open entries of \texttt{codetables.de}.
+
+\section{Main Results}
+Table~\ref{tab:qecc} lists all thirteen newly constructed pure distance-$5$ quantum codes (five binary qubit codes and eight optimal qudit codes).
+
+\begin{table}[h]
+\centering
+\caption{Thirteen new pure distance-$5$ quantum stabilizer codes improving live \texttt{codetables.de} bounds (December 19, 2026).}
+\label{tab:qecc}
+\begin{tabular}{llrrr}
+\toprule
+Field & New Code Parameters & Live \texttt{codetables.de} & Status & $\binom{n}{4}$ 4-Tuples Checked \\
+\midrule
+$\mathbb{F}_2$ (qubit) & $[[23, 9, 5]]_2$  & $[4..6]$ & Improves to $[5..6]$ & 8,855 \\
+$\mathbb{F}_2$ (qubit) & $[[32, 18, 5]]_2$ & $[4..5]$ & \textbf{Exact Optimal} ($+[[33,18,5]]_2$) & 35,960 \\
+$\mathbb{F}_2$ (qubit) & $[[39, 23, 5]]_2$ & $[4..6]$ & Improves to $[5..6]$ & 82,251 \\
+$\mathbb{F}_2$ (qubit) & $[[49, 33, 5]]_2$ & $[4..6]$ & Improves to $[5..6]$ & 211,876 \\
+$\mathbb{F}_2$ (qubit) & $[[53, 37, 5]]_2$ & $[4..6]$ & Improves to $[5..6]$ & 292,825 \\
+\midrule
+$\mathbb{F}_4$ (qudit) & $[[26, 16, 5]]_4$ & $[4..5]$ & \textbf{Exact Optimal} & 14,950 \\
+$\mathbb{F}_4$ (qudit) & $[[27, 17, 5]]_4$ & $[4..5]$ & \textbf{Exact Optimal} ($+[[27,16,5]]_4$) & 17,550 \\
+$\mathbb{F}_4$ (qudit) & $[[28, 18, 5]]_4$ & $[4..5]$ & \textbf{Exact Optimal} & 20,475 \\
+$\mathbb{F}_4$ (qudit) & $[[29, 19, 5]]_4$ & $[4..5]$ & \textbf{Exact Optimal} ($+[[29,18,5]]_4$) & 23,751 \\
+$\mathbb{F}_5$ (qudit) & $[[37, 27, 5]]_5$ & $[4..5]$ & \textbf{Exact Optimal} & 66,045 \\
+$\mathbb{F}_5$ (qudit) & $[[38, 28, 5]]_5$ & $[4..5]$ & \textbf{Exact Optimal} & 73,815 \\
+$\mathbb{F}_5$ (qudit) & $[[39, 29, 5]]_5$ & $[4..5]$ & \textbf{Exact Optimal} & 82,251 \\
+$\mathbb{F}_5$ (qudit) & $[[40, 30, 5]]_5$ & $[4..5]$ & \textbf{Exact Optimal} & 91,390 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Formal Verification and Data Availability}
+All thirteen generator matrices, standalone Python Hermitian and symplectic verifiers, ready-to-run Magma verification scripts (\texttt{verify\_world1\_binary\_q2\_qecc.magma} and \texttt{verify\_8\_world1\_qudit\_qecc.magma}), and self-contained zero-\texttt{sorry} Lean~4.37.1 kernel proofs (\texttt{World1\_Binary\_Q2\_QECC\_Verified.lean} and \texttt{World1\_8\_Qudit\_QECC\_Verified.lean}) are publicly archived under the MIT license at \url{https://github.com/ybkim95/world1-math-records-2026}.
+
+\end{document}

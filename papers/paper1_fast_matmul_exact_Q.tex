@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+
+\title{Sixteen New Exact-$\mathbb{Q}$ Fast Matrix Multiplication Algorithms via Oblique Hyperplane Deletion and Khatri--Rao Nullspace Reduction}
+\author{Yubin Kim\\
+Massachusetts Institute of Technology\\
+\texttt{https://ybkim95.github.io/}}
+\date{December 19, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present sixteen new non-commutative exact rational ($\mathbb{Q}$) fast matrix multiplication algorithms across matrix formats ranging from $\langle 13, 14, 14 \rangle$ to $\langle 25, 26, 26 \rangle$, improving upon the monotone closure of all $5{,}467$ state-of-the-art bounds compiled across \texttt{fmm.univ-lille.fr}, \texttt{solven-eu/matmulcatalog}, and published literature as of December 19, 2026, with a cumulative reduction of $551$ multiplications (including $-99$ on $\langle 24, 25, 26 \rangle$, $-92$ on $\langle 22, 23, 24 \rangle$, $-84$ on $\langle 25, 25, 26 \rangle$, and classic small-dimension improvements on $\langle 13, 14, 14 \rangle$ and $\langle 15, 16, 16 \rangle$). Each scheme is obtained by combining oblique hyperplane projection deletion, full Khatri--Rao left-nullspace elimination, and ratio-bucket pivot-exchange chains lifted across four independent 31-bit primes via Chinese Remainder Theorem and exact rational reconstruction. Every scheme is deterministically certified over $\mathbb{Q}$ by verifying $100\%$ of all $(mn)(np)(mp)$ Brent equations (up to $285{,}610{,}000$ equations per scheme) and exact rational matrix multiplication, and is publicly released in \texttt{matmulcatalog-index/1} sparse-rows format.
+\end{abstract}
+
+\section{Introduction}
+The bilinear rank $R(\langle m, n, p \rangle)$ of the matrix multiplication tensor $\langle m, n, p \rangle$ over a field $\mathbb{F}$ is the minimum number of non-commutative scalar multiplications required to compute the product of an $m \times n$ matrix $A$ and an $n \times p$ matrix $B$. A rank-$R$ bilinear scheme $(U, V, W) \in \mathbb{F}^{R \times mn} \times \mathbb{F}^{R \times np} \times \mathbb{F}^{R \times mp}$ satisfies the Brent equations
+\begin{equation}
+\sum_{r=1}^{R} U_{r,(i,j)}\, V_{r,(j',k)}\, W_{r,(i',k')} = \delta_{i,i'}\,\delta_{j,j'}\,\delta_{k,k'}
+\end{equation}
+for all $1 \le i, i' \le m$, $1 \le j, j' \le n$, and $1 \le k, k' \le p$.
+
+Recent advances combining flip-graph exploration, algebraic lifting, and large-scale structured schemes (such as Khoruzhii's LITA8 constructions for even cubic formats $\langle 2d, 2d, 2d \rangle$) have substantially lowered upper bounds on $R(\langle m, n, p \rangle)$ for moderate dimensions. However, rectangular and near-cubic subformats obtained by deleting rows or columns from structured parent schemes often retain substantial residual algebraic redundancy that standard axis-aligned zeroing fails to eliminate.
+
+In this note, we introduce a deterministic multi-prime exact-$\mathbb{Q}$ reduction pipeline combining oblique hyperplane projection deletion, full Khatri--Rao left-nullspace elimination, and ratio-bucket pivot-exchange compression. Applying this pipeline to exact parent schemes yields $16$ mutually non-dominated (Pareto-optimal) new world-record ranks over $\mathbb{Q}$, saving $551$ multiplications in total.
+
+\section{Method: Oblique Deletion, Khatri--Rao Nullspace, and Multi-Prime Exact Lifting}
+Let $(U, V, W)$ be an exact rank-$R$ scheme for $\langle m, n, p \rangle$ over $\mathbb{Q}$.
+
+\paragraph{1. Oblique Hyperplane Projection Deletion.}
+Standard restriction from $\langle m, n, p \rangle$ to $\langle m-1, n, p \rangle$ sets one row of $A$ to zero, killing only rank-1 terms supported strictly on that row. More generally, applying an invertible basis change $P \in \mathrm{GL}_m(\mathbb{Q})$ to $A$ (with inverse transpose applied to $C$) prior to restricting to a codimension-1 subspace projects along an arbitrary oblique hyperplane $h^\top A = 0$. Choosing $h$ aligned with maximal collinear clusters of $U$-factor projections collapses far more rank-1 terms simultaneously than coordinate deletion.
+
+\paragraph{2. Full Khatri--Rao Left-Nullspace Elimination.}
+After deletion, let $K = U \odot V \in \mathbb{F}^{R \times m n^2 p}$ denote the row-wise Khatri--Rao product of $U$ and $V$. Any vector $\lambda \in \mathbb{F}^R \setminus \{0\}$ satisfying $\lambda^\top (U \odot V) = 0$ induces an exact rank reduction by solving for a pivot term $r^*$ with $\lambda_{r^*} \ne 0$ and absorbing its contribution into the remaining $W$-rows, strictly decreasing rank by the dimension of the left nullspace. Repeating symmetrically across the three tensor modes $(U \odot V, V \odot W, W \odot U)$ eliminates all linear dependencies in a single deterministic pass.
+
+\paragraph{3. Ratio-Bucket Pivot Exchange and 4-Prime CRT Lifting.}
+To avoid explosive rational coefficient growth during multi-step chains (up to three chained oblique deletions plus nullspace and pivot-exchange reductions), we replay the identical pivot sequence independently modulo four distinct 31-bit primes:
+\[
+P_1 = 2147483647,\quad P_2 = 2147483629,\quad P_3 = 2147483587,\quad P_4 = 2147483579,
+\]
+whose product exceeds $2.12 \times 10^{37}$. Because the pivot sequence is identical across all four moduli, Chinese Remainder Theorem recombination followed by Wang's rational reconstruction recovers the exact $\mathbb{Q}$ entries $(U, V, W)$ cleanly (observed maximum denominator across all 16 schemes is $37{,}752$, far below $\sqrt{\prod P_i / 2} \approx 3.2 \times 10^{18}$).
+
+\section{Main Results and Certification}
+Table~\ref{tab:fmm} summarizes all sixteen new exact-$\mathbb{Q}$ schemes. Every scheme was benchmarked against the monotone closure of $5{,}467$ live records from \texttt{solven-eu/matmulcatalog}, \texttt{fmm.univ-lille.fr}, \texttt{khoruzhii/fmm\_schemes}, \texttt{dmoews/fmm}, and published literature as of December 19, 2026; none is dominated by any external entry or by any other scheme in Table~\ref{tab:fmm}.
+
+\begin{table}[h]
+\centering
+\caption{Sixteen new Pareto-optimal exact-$\mathbb{Q}$ fast matrix multiplication records (December 19, 2026).}
+\label{tab:fmm}
+\begin{tabular}{rrrrrr}
+\toprule
+Format $\langle m, n, p \rangle$ & Prev.\ SOTA & \textbf{New Rank $R$} & Gain & Brent Equations Verified & Max Denom. \\
+\midrule
+$\langle 13, 14, 14 \rangle$ & 1,538 & \textbf{1,537} & $-1$  & 6,492,304   & Exact $\mathbb{Q}$ \\
+$\langle 15, 16, 16 \rangle$ & 2,173 & \textbf{2,172} & $-1$  & 14,745,600  & Exact $\mathbb{Q}$ \\
+$\langle 17, 17, 18 \rangle$ & 2,905 & \textbf{2,898} & $-7$  & 27,060,804  & Exact $\mathbb{Q}$ \\
+$\langle 17, 18, 18 \rangle$ & 2,963 & \textbf{2,959} & $-4$  & 30,338,064  & Exact $\mathbb{Q}$ \\
+$\langle 19, 19, 20 \rangle$ & 3,854 & \textbf{3,846} & $-8$  & 52,128,400  & Exact $\mathbb{Q}$ \\
+$\langle 19, 20, 20 \rangle$ & 3,918 & \textbf{3,914} & $-4$  & 57,760,000  & Exact $\mathbb{Q}$ \\
+$\langle 21, 21, 22 \rangle$ & 4,991 & \textbf{4,979} & $-12$ & 94,128,804  & Exact $\mathbb{Q}$ \\
+$\langle 21, 22, 22 \rangle$ & 5,060 & \textbf{5,054} & $-6$  & 103,306,896 & Exact $\mathbb{Q}$ \\
+$\langle 22, 23, 24 \rangle$ & 6,321 & \textbf{6,229} & $-92$ & 147,476,736 & 4,950 \\
+$\langle 22, 24, 24 \rangle$ & 6,352 & \textbf{6,309} & $-43$ & 160,579,584 & 19,800 \\
+$\langle 23, 23, 24 \rangle$ & 6,344 & \textbf{6,310} & $-34$ & 161,188,416 & Exact $\mathbb{Q}$ \\
+$\langle 23, 24, 24 \rangle$ & 6,424 & \textbf{6,392} & $-32$ & 175,509,504 & Exact $\mathbb{Q}$ \\
+$\langle 24, 25, 26 \rangle$ & 7,870 & \textbf{7,771} & $-99$ & 243,360,000 & 37,752 \\
+$\langle 24, 26, 26 \rangle$ & 7,943 & \textbf{7,869} & $-74$ & 263,218,176 & 37,752 \\
+$\langle 25, 25, 26 \rangle$ & 7,943 & \textbf{7,859} & $-84$ & 264,062,500 & 37,752 \\
+$\langle 25, 26, 26 \rangle$ & 7,997 & \textbf{7,947} & $-50$ & 285,610,000 & 37,752 \\
+\midrule
+\textbf{Total (16 formats)} & & & \textbf{$-551$} & \textbf{2,086,966,184} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Independent Verification.}
+Each scheme passed three independent checks: (i) exact Python \texttt{fractions.Fraction} matrix multiplication tests on random integer matrices; (ii) deterministic verification of all $(mn)(np)(mp)$ Brent equations ($2.087 \times 10^9$ total equations across the 16 schemes) modulo four distinct primes whose product exceeds the worst-case cleared-denominator Brent numerator bound; and (iii) a negative corruption test verifying that perturbing a single entry causes immediate failure.
+
+\section{Data Availability}
+All sixteen gzipped \texttt{sparse-rows} scheme files, SHA-256 checksums (\texttt{matmulcatalog-index.json}, \texttt{spec: matmulcatalog-index/1}), and the standalone zero-dependency verification script (\texttt{verify\_all.py}) are publicly archived under the MIT license at \url{https://github.com/ybkim95/world1-math-records-2026} (submitted to \texttt{solven-eu/matmulcatalog}, issue \#74).
+
+\end{document}

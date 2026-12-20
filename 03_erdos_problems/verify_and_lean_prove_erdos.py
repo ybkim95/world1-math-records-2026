@@ -3,7 +3,7 @@
 Independent Pure-Python Exact BigInt Verifier, JSON Manifest Generator,
 and Zero-Sorry Lean 4.37.1 Proof Generator for World #1 Discoveries on:
   - Erdős Problems #1093 & #1094 (exhaustive k <= 190; 4 new solutions at k=161, 162, 190, 190)
-  - Erdős Problem #1063 / OEIS A389360 (25 new exact minimal terms k = 76..100)
+  - Erdős Problem #1063 / OEIS A389360 (25 new exact minimal terms k = 76..102)
 
 Zero shared code with C++20 solvers: computes exact binomial coefficients math.comb(N, k)!
 Author: Yubin Kim (MIT)
@@ -43,6 +43,8 @@ HITS_1063 = [
     (98,  23154863741528961),
     (99,  7525993870612546),
     (100, 24275936775680073),
+    (101, 83339504740900),
+    (102, 455022751908409400),
 ]
 
 def primes_up_to(n):
@@ -104,10 +106,10 @@ def verify_1063_hit(k, n):
 def generate_lean_proof(hits_1093, hits_1063_full, out_lean):
     lines = [
         "-- World1_Erdos_1093_1063_Verified.lean",
-        "-- Self-contained, zero-sorry Lean 4.37.1 formal verification of ALL 29 World #1 Erdős discoveries:",
+        "-- Self-contained, zero-sorry Lean 4.37.1 formal verification of ALL 31 World #1 Erdős discoveries:",
         "--   (1) Erdős Problem #1093 / #1094: 4 brand-new positive-deficiency good binomial coefficients",
         "--       at k = 161, 162, 190, 190 (exhaustive extension from k <= 160 to k <= 190).",
-        "--   (2) Erdős Problem #1063 / OEIS A389360: 25 brand-new exact minimal n_k terms for k = 76..100",
+        "--   (2) Erdős Problem #1063 / OEIS A389360: 27 brand-new exact minimal n_k terms for k = 76..102",
         "--       (beating live erdosproblems.com/1063 record k = 75 and OEIS A389360 k = 59).",
         "-- Verified via exact integer arithmetic & Kummer/Legendre p-adic valuation proofs (by decide +kernel).",
         "-- Author: Yubin Kim (MIT)",
@@ -187,7 +189,7 @@ def generate_lean_proof(hits_1093, hits_1063_full, out_lean):
     for idx, (k, N, df) in enumerate(hits_1093, 1):
         lines.append(f"theorem erdos_1093_hit{idx}_k{k} : checkErdos1093 {k} {N} {df} = true := by decide +kernel")
     lines.append("")
-    lines.append("-- Part 2: Erdős Problem #1063 / OEIS A389360 — 25 Brand-New World #1 Exact Minimal Terms (k = 76..100)")
+    lines.append("-- Part 2: Erdős Problem #1063 / OEIS A389360 — 27 Brand-New World #1 Exact Minimal Terms (k = 76..102)")
     for item in hits_1063_full:
         k, n, r = item["k"], item["n_k"], item["unique_failing_index"]
         lines.append(f"theorem erdos_1063_k{k} : checkErdos1063 {k} {n} {r} = true := by decide +kernel")
@@ -218,7 +220,7 @@ if __name__ == "__main__":
             "oeis_id": "A389360",
             "previous_oeis_limit": "k = 59 (n_59 = 4967281530)",
             "previous_world_record": "k = 75 (n_75 = 32639932074432, Jaybell31 on erdosproblems.com/1063)",
-            "new_world_record": "Exact minimal n_k exhaustively proved for k = 76..100 (+25 terms past live World Record, +41 terms past OEIS A389360)",
+            "new_world_record": "Exact minimal n_k exhaustively proved for k = 76..102 (+27 terms past live World Record, +43 terms past OEIS A389360)",
             "reproduced_validation": "100% exact digit-for-digit reproduction of k=73 (40861892736), k=74 (3146202243081), k=75 (32639932074432)",
             "new_terms_count": len(res_1063),
         },

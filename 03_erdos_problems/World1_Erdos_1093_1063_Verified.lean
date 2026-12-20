@@ -1,8 +1,8 @@
 -- World1_Erdos_1093_1063_Verified.lean
--- Self-contained, zero-sorry Lean 4.37.1 formal verification of ALL 29 World #1 Erdős discoveries:
+-- Self-contained, zero-sorry Lean 4.37.1 formal verification of ALL 31 World #1 Erdős discoveries:
 --   (1) Erdős Problem #1093 / #1094: 4 brand-new positive-deficiency good binomial coefficients
 --       at k = 161, 162, 190, 190 (exhaustive extension from k <= 160 to k <= 190).
---   (2) Erdős Problem #1063 / OEIS A389360: 25 brand-new exact minimal n_k terms for k = 76..100
+--   (2) Erdős Problem #1063 / OEIS A389360: 27 brand-new exact minimal n_k terms for k = 76..102
 --       (beating live erdosproblems.com/1063 record k = 75 and OEIS A389360 k = 59).
 -- Verified via exact integer arithmetic & Kummer/Legendre p-adic valuation proofs (by decide +kernel).
 -- Author: Yubin Kim (MIT)
@@ -83,7 +83,7 @@ theorem erdos_1093_hit2_k162 : checkErdos1093 162 485031848852965952003532715502
 theorem erdos_1093_hit3_k190 : checkErdos1093 190 6617519208464295037527782616318420102084094 1 = true := by decide +kernel
 theorem erdos_1093_hit4_k190 : checkErdos1093 190 6617519208464295037527782616318420102084095 1 = true := by decide +kernel
 
--- Part 2: Erdős Problem #1063 / OEIS A389360 — 25 Brand-New World #1 Exact Minimal Terms (k = 76..100)
+-- Part 2: Erdős Problem #1063 / OEIS A389360 — 27 Brand-New World #1 Exact Minimal Terms (k = 76..102)
 theorem erdos_1063_k76 : checkErdos1063 76 16233110681625 25 = true := by decide +kernel
 theorem erdos_1063_k77 : checkErdos1063 77 18874715290176 53 = true := by decide +kernel
 theorem erdos_1063_k78 : checkErdos1063 78 780422752841501 29 = true := by decide +kernel
@@ -109,3 +109,5 @@ theorem erdos_1063_k97 : checkErdos1063 97 10432185034560 35 = true := by decide
 theorem erdos_1063_k98 : checkErdos1063 98 23154863741528961 1 = true := by decide +kernel
 theorem erdos_1063_k99 : checkErdos1063 99 7525993870612546 43 = true := by decide +kernel
 theorem erdos_1063_k100 : checkErdos1063 100 24275936775680073 73 = true := by decide +kernel
+theorem erdos_1063_k101 : checkErdos1063 101 83339504740900 4 = true := by decide +kernel
+theorem erdos_1063_k102 : checkErdos1063 102 455022751908409400 56 = true := by decide +kernel

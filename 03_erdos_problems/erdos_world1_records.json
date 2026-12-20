@@ -55,9 +55,9 @@
     "oeis_id": "A389360",
     "previous_oeis_limit": "k = 59 (n_59 = 4967281530)",
     "previous_world_record": "k = 75 (n_75 = 32639932074432, Jaybell31 on erdosproblems.com/1063)",
-    "new_world_record": "Exact minimal n_k exhaustively proved for k = 76..100 (+25 terms past live World Record, +41 terms past OEIS A389360)",
+    "new_world_record": "Exact minimal n_k exhaustively proved for k = 76..102 (+27 terms past live World Record, +43 terms past OEIS A389360)",
     "reproduced_validation": "100% exact digit-for-digit reproduction of k=73 (40861892736), k=74 (3146202243081), k=75 (32639932074432)",
-    "new_terms_count": 25
+    "new_terms_count": 27
   },
   "erdos_1063_new_minimal_terms": [
     {
@@ -234,6 +234,20 @@
       "unique_failing_index": 73,
       "n_mod_k": 73,
       "binomial_digits": 1481
+    },
+    {
+      "k": 101,
+      "n_k": 83339504740900,
+      "unique_failing_index": 4,
+      "n_mod_k": 4,
+      "binomial_digits": 1247
+    },
+    {
+      "k": 102,
+      "n_k": 455022751908409400,
+      "unique_failing_index": 56,
+      "n_mod_k": 56,
+      "binomial_digits": 1640
     }
   ]
 }
